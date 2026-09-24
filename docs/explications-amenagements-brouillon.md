@@ -6,12 +6,15 @@
 
 - Aucune étiquette (pas de dys-, TSA, TDAH…), pas de « les élèves qui ont… ». On décrit le mécanisme : ce que la tâche coûte, ce que l'aménagement allège.
 - 1 à 3 phrases, non exhaustif : l'explication ouvre une piste, elle ne clôt rien.
-- **Références RISS : aucune pour l'instant.** Le serveur RISS était hors ligne à la rédaction. Les explications reposent sur des mécanismes courants (charge cognitive, mémoire de travail, double tâche, fonctions exécutives) mais **rien n'est vérifié**. Le champ « références » reste vide. Après relecture : vérification RISS chapitre par chapitre, puis ajout des références retenues (affichées dans un second repli, pas dans le texte).
+- **Références RISS** : les lignes `Réf :` sous certaines explications (18 aménagements sur 132) ont été vérifiées dans le corpus RISS le 2026-09-24 (texte intégral lu pour Puma & Tricot et Danober et al., extrait pour Petit et Endrizzi & Rey). Chaque ligne indique ce que la source soutient réellement, y compris ses limites. Elles alimentent le second repli « Références scientifiques » du catalogue ; le texte entre accolades `{riss: …}` (identifiant du corpus) est retiré à l'import.
+- **114 aménagements sans référence** : le corpus RISS ne contient pas de source directe suffisante pour eux (recherches faites sur charge cognitive, typographie, aides technologiques, bruit, mouvement, pauses, évaluation, mémorisation, planification, écriture). L'absence de référence ne dit pas que l'explication est fausse, seulement qu'elle n'est pas étayée par le RISS. Décision à prendre : garder ainsi, ou reformuler plus prudemment.
 - Modifiez librement le texte sous chaque titre. Ne touchez pas à la ligne de titre (`### chapitre.numéro · type · libellé`) : elle sert de clé à l'import.
 
 ## Points d'attention pour la relecture
 
 - **8.6** : le libellé contient encore une question de travail (« autorisé ? Est-ce un aménagement RAISONNABLE ? »). À trancher et reformuler avant de publier.
+- **12.1** : la seule source trouvée porte l'étiquette « autisme » dans son titre. La règle « jamais d'étiquette » vise l'explication, pas la bibliographie, mais à vous de trancher (garder, retirer la référence, ou reformuler).
+- **2.13 / 2.11** : la source signale un effet de redondance (dire à l'oral exactement ce qui est affiché double le coût de traitement). Le support écrit gagne à *compléter* la parole plutôt qu'à la répéter mot à mot.
 - **4.3, 4.4, 4.5** (musique, fidgets, griffonner) : l'effet varie beaucoup d'un élève à l'autre. J'ai nuancé, mais ce sont les explications les moins solides sans vérification RISS.
 - **8.5** : les QCM ne mesurent pas les mêmes compétences que la production écrite. Nuance ajoutée.
 - **8.12** : une dispense relève d'une décision formelle, pas seulement d'un aménagement de classe. Formulation prudente.
@@ -23,6 +26,8 @@
 
 ### 1.1 · AU · Mise en page
 Un texte aéré, aligné et bien hiérarchisé réduit le nombre d'éléments à traiter en même temps et aide l'œil à retrouver sa place. La lecture coûte moins d'effort, il en reste pour comprendre.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe de contiguïté (rassembler les sources d'information pour limiter les allers-retours du regard) et notion de charge extrinsèque liée à un support mal conçu
 
 ### 1.2 · AR · Doubler les espaces de réponse
 Une écriture plus grande ou moins régulière ne tient pas dans un espace serré. Plus de place évite de raturer, de comprimer sa réponse et de perdre le fil de ce qu'on voulait dire.
@@ -45,11 +50,15 @@ Recopier prend du temps et de l'attention, au détriment de la compréhension. L
 ### 1.8 · AR · Rédiger des consignes, sans élément distracteur, comprenant uniquement les éléments essentiels à sa résolution (verbes d'actions)
 Chaque mot en plus est une information à trier. Une consigne réduite à l'essentiel, avec le verbe d'action, laisse la mémoire de travail disponible pour la tâche plutôt que pour décrypter l'énoncé.
 
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — charge extrinsèque : ressources dépensées sur ce qui n'est pas nécessaire à la tâche, souvent à cause d'un support ou d'un énoncé mal conçu
+
 ### 1.9 · AU · Mettre les consignes en évidence
 Repérer la consigne au milieu du reste de la page est déjà un effort. Une consigne visible (gras, cadre, pictogramme) se trouve et se retrouve sans relire tout le support.
 
 ### 1.10 · AR · Séquencer les consignes (une consigne = une action = un verbe d'action)
 Retenir plusieurs actions dans l'ordre sollicite fortement la mémoire de travail. Une action par consigne évite les oublis et les inversions, et donne un point de contrôle clair après chaque étape.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe de segmentation (découper en éléments plus petits allège la mémoire de travail) ; ici transposé aux consignes
 
 ### 1.11 · AR · Donner la consigne AVANT de distribuer le support
 Un support attire l'attention et se lit tout de suite, au détriment de ce qui se dit. Donner la consigne d'abord permet de l'entendre entièrement, puis de lire le support avec un but précis.
@@ -59,6 +68,8 @@ Un support attire l'attention et se lit tout de suite, au détriment de ce qui s
 
 ### 1.13 · AU · Reformuler et clarifier les consignes ; proposer des exemples concrets
 Une même idée dite autrement, avec un cas concret, offre un second accès quand la formulation abstraite ne « prend » pas. L'exemple accroche le sens à du connu.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — étude de problèmes résolus (exemples travaillés) : effet moyen d = 0,57 chez les novices
 
 ### 1.14 · AR · Fournir le cours en A3
 Agrandir la page agrandit les caractères et les espaces sans changer la mise en page. Le repérage visuel est plus facile et l'effort de vision diminue.
@@ -91,11 +102,15 @@ Chaque mot demande un temps de traitement avant d'accueillir le suivant. Un déb
 ### 2.3 · AR · Augmenter le volume de sa voix lorsqu'on parle à l'élève
 Une voix plus forte améliore le rapport entre le message et le bruit ambiant. L'effort d'écoute diminue et l'énergie va à la compréhension.
 
+Réf : Danober, A., Luxembourger, C. & Tazouti, Y. (2024). Trop de bruit dans les écoles ? Penser l'acoustique au service des apprentissages. HAL hal-04853041. {riss: hal-04853041} — le bruit et la réverbération dégradent l'intelligibilité de la parole
+
 ### 2.4 · AR · Parler sans se déplacer
 Une voix qui se déplace change de direction et de volume, et le regard doit la suivre. Rester en place offre une source stable et prévisible.
 
 ### 2.5 · AR · Parler dans le silence (au moins lors des moments forts du cours)
 Écouter tout en filtrant le bruit est coûteux. Le silence pendant les moments clés libère l'attention pour l'essentiel.
+
+Réf : Danober, A., Luxembourger, C. & Tazouti, Y. (2024). Trop de bruit dans les écoles ? Penser l'acoustique au service des apprentissages. HAL hal-04853041. {riss: hal-04853041} — une mauvaise acoustique rend l'écoute plus laborieuse et pèse davantage sur les tâches complexes (mémorisation, résolution de problèmes)
 
 ### 2.6 · AR · Laisser un temps de traitement de l'information
 Comprendre, chercher sa réponse et la formuler prend plus ou moins de temps selon chacun. Quelques secondes évitent qu'une réponse soit perdue à cause de la vitesse de l'échange plutôt que d'un manque de savoir.
@@ -103,11 +118,15 @@ Comprendre, chercher sa réponse et la formuler prend plus ou moins de temps sel
 ### 2.7 · AR · Garantir un cadre calme dans la classe
 Un environnement prévisible et peu agité réduit les sollicitations à filtrer et la charge émotionnelle. L'attention peut se poser sur la tâche.
 
+Réf : Danober, A., Luxembourger, C. & Tazouti, Y. (2024). Trop de bruit dans les écoles ? Penser l'acoustique au service des apprentissages. HAL hal-04853041. {riss: hal-04853041} — une acoustique dégradée affecte l'attention, la concentration et la mémorisation, et accroît la fatigue
+
 ### 2.8 · AR · S'assurer d'avoir l'attention de l'élève avant de lui parler
 Une consigne donnée quand l'attention est ailleurs est perdue, puis répétée. Capter le regard d'abord garantit que le message arrive dès la première fois.
 
 ### 2.9 · AR · Accompagner son discours de gestes/d'images/de pictogrammes pour soutenir la compréhension
 Un second canal, visuel, ancre le message : ce qui échappe à l'oral peut être retrouvé dans le geste ou l'image. Utile aussi quand la langue elle-même est un obstacle.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe multimédia : image et texte complémentaires favorisent le rappel (effet modéré, g = 0,39) ; couvre les images et pictogrammes, pas les gestes
 
 ### 2.10 · AR · Augmenter le nombre de pauses dans les compréhensions à l'audition et laisser le temps à l'élève d'écrire ses réponses
 Écouter, comprendre, retenir et écrire en même temps est très exigeant. Des pauses permettent de consolider ce qui vient d'être entendu avant d'enchaîner et d'écrire sans perdre la suite.
@@ -118,14 +137,20 @@ Quand la lecture n'est pas ce qu'on évalue, le décodage prend l'énergie desti
 ### 2.12 · AR · Enrichir les explications orales en utilisant le canal visuel (démonstrations, vidéos, sous-titres, photos, pictogrammes, ...)
 Une démonstration, une vidéo ou des sous-titres donnent plusieurs prises sur la même information et permettent de la revoir. Ce qui est fugace à l'oral devient durable.
 
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principes multimédia, de modalité et d'animation
+
 ### 2.13 · AU · Soutenir les explications orales avec un support (multiplier les canaux de diffusion : oral et visuel)
 Un support garde la trace de ce qui a été dit et permet d'y revenir. On dépend moins de l'attention de l'instant et de la mémoire immédiate, pour toute la classe.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe de modalité (deux canaux réduisent l'attention partagée) ; attention à la redondance : répéter mot pour mot à l'oral et à l'écrit peut doubler le coût de traitement
 
 ### 2.14 · AR · En compréhension à l'audition, l'accompagnateur.ice répète à un rythme adapté à l'élève ce qu'il vient d'entendre
 Un enregistrement impose son rythme et ne s'arrête pas. Une répétition au bon rythme laisse le temps de traiter chaque segment et de le noter.
 
 ### 2.15 · AR · Dissocier les temps d'écoute / compréhension et de copie, pour éviter la double tâche
 Écouter et copier mobilisent les mêmes ressources d'attention : l'une se fait au détriment de l'autre. Les séparer permet de bien faire les deux.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — l'attention ne peut pas se partager entre deux sources : chaque tâche simultanée se fait au détriment de l'autre
 
 ---
 
@@ -215,6 +240,8 @@ L'attention fluctue naturellement, davantage quand la tâche est longue ou peu s
 
 ### 4.2 · AU · Utiliser le casque anti-bruit / boules quies / écouteurs sans musique
 Le cerveau filtre en permanence les sons de fond, et ce filtrage coûte de l'énergie. Le réduire laisse plus de ressources pour la tâche.
+
+Réf : Danober, A., Luxembourger, C. & Tazouti, Y. (2024). Trop de bruit dans les écoles ? Penser l'acoustique au service des apprentissages. HAL hal-04853041. {riss: hal-04853041} — documente l'effet du bruit sur l'attention et la fatigue ; l'efficacité propre du casque n'y est pas étudiée
 
 ### 4.3 · AU · Utiliser les écouteurs avec musique
 Un fond sonore choisi et régulier peut masquer les bruits imprévisibles de la classe et aider à garder un niveau d'énergie confortable. L'effet varie beaucoup d'un élève à l'autre et ne convient pas aux moments d'écoute de consignes ou de lecture.
@@ -345,6 +372,8 @@ Quand la compétence visée est le raisonnement, un tracé imprécis ne dit rien
 ### 7.5 · AR · Tâches « problèmes » : pas d'élément distracteur, le problème doit comprendre uniquement les éléments essentiels (si ce n'est pas la compétence visée)
 Un énoncé long contient beaucoup d'informations à trier avant même de commencer à résoudre. Un énoncé épuré met en évidence la structure du problème.
 
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — charge extrinsèque : l'exemple cité est un problème géométrique présenté de façon verbale et alambiquée
+
 ---
 
 ## 8. ÉVALUATIONS
@@ -382,6 +411,8 @@ Plus de temps compense un rythme de traitement plus lent sans changer le contenu
 ### 8.11 · AR · Passer les compréhensions à l'audition dans un local à part, au calme
 Le bruit et le rythme collectif pèsent sur l'écoute. Un local calme permet de percevoir et de traiter l'audio dans de meilleures conditions.
 
+Réf : Danober, A., Luxembourger, C. & Tazouti, Y. (2024). Trop de bruit dans les écoles ? Penser l'acoustique au service des apprentissages. HAL hal-04853041. {riss: hal-04853041} — documente l'effet du bruit sur l'écoute et les apprentissages ; l'efficacité propre du local à part n'y est pas étudiée
+
 ### 8.12 · AR · Dispenser l'élève des évaluations à l'audition (compréhensions à l'audition et expressions orales avec interactions)
 Quand l'écoute en temps réel reste inaccessible malgré les autres aménagements, la dispense permet d'évaluer les autres compétences sans être bloqué par celle-ci. C'est une décision formelle, à situer au-delà d'un simple aménagement de classe.
 
@@ -392,8 +423,12 @@ Quand l'écoute en temps réel reste inaccessible malgré les autres aménagemen
 ### 9.1 · AR · Utiliser un dictionnaire imagé
 L'image donne le sens directement, sans passer par une définition écrite. Le double codage (mot et image) aide aussi à mémoriser.
 
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe multimédia : les images donnent une représentation plus concrète et un meilleur rappel
+
 ### 9.2 · AR · Laisser l'élève filmer les manipulations OU fournir des tutoriels visuels (vidéos, démo, ...)
 Une manipulation se voit et se refait. Pouvoir la revoir remplace la mémoire des étapes, dont l'ordre est difficile à retenir.
+
+Réf : Puma, S. & Tricot, A. (2021). Prendre en compte la mémoire de travail lors de la conception de situations d'apprentissage scolaire. A.N.A.E., 171, 217-225. {riss: hal-04180240} — principe d'animation : effet plus important pour les connaissances procédurales ou motrices (d = 1,06) et pour la vidéo réaliste (d = 0,76)
 
 ### 9.3 · AR · Utiliser un outil informatisé (tablette, ordi, ...)
 Clavier, correcteur, mise en page et stockage : l'outil peut alléger l'écriture, l'organisation et la relecture (voir aussi le chapitre 6).
@@ -413,6 +448,8 @@ La relecture ne vient pas toute seule à la fin d'une tâche coûteuse. Un rappe
 
 ### 10.3 · AR · Faire des feedbacks à l'élève fréquents, spécifiques et immédiats
 Une erreur corrigée tôt ne s'installe pas. Un retour précis dit quoi faire autrement, et immédiat, il est relié à une action encore présente en mémoire.
+
+Réf : Endrizzi, L. & Rey, O. (2008). L'évaluation au cœur des apprentissages. HAL halshs-00473757. {riss: halshs-00473757} — définit la rétroaction comme information sur le degré d'acquisition et les erreurs, pour corriger l'apprentissage ; le caractère « immédiat » et « spécifique » n'y est pas démontré
 
 ### 10.4 · AR · Fournir des check-lists personnalisées (matériel, étapes de travail)
 Une liste transforme une démarche à retenir en étapes à cocher. Elle décharge la mémoire de travail et soutient l'autonomie.
@@ -445,6 +482,8 @@ Un vocabulaire nouveau alourdit la compréhension. Un lexique en langage simple 
 
 ### 12.1 · AR · Expliciter le second degré, les blagues, ...
 Le sens implicite oblige à deviner une intention à partir du contexte. Dire explicitement ce qui est sous-entendu évite le malentendu.
+
+Réf : Petit, N. (2023). Développement des inférences pragmatiques et autisme : implicatures scalaires et métaphores à l'âge scolaire. Thèse, HAL tel-04575648. {riss: tel-04575648} — compréhension du second degré, des sous-entendus et du sens figuré
 
 ### 12.2 · AR · Travailler individuellement si le groupe est source d'anxiété
 Le travail de groupe ajoute des interactions à gérer en même temps que la tâche. Seul, l'élève peut s'y consacrer entièrement.
