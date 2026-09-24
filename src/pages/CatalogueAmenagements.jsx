@@ -41,7 +41,7 @@ export default function CatalogueAmenagements() {
   if (error || !data) return <div className="plai-section max-w-3xl mx-auto"><p className="plai-error">{error?.message ?? 'Chargement impossible.'}</p></div>;
 
   const { chapitres, amenagements } = data;
-  const correspond = (a) => termes.every((t) => normaliser(a.libelle).includes(t));
+  const correspond = (a) => termes.every((t) => normaliser(`${a.libelle} ${a.explication ?? ''}`).includes(t));
   const visibles = termes.length ? amenagements.filter(correspond) : amenagements;
 
   return (
@@ -76,7 +76,7 @@ export default function CatalogueAmenagements() {
             {termes.length
               ? `${visibles.length} aménagement${visibles.length > 1 ? 's' : ''} trouvé${visibles.length > 1 ? 's' : ''}. `
               : ''}
-            Tapez un ou plusieurs mots : seuls les aménagements qui les contiennent tous restent affichés. Les accents et les majuscules sont ignorés.
+            Tapez un ou plusieurs mots : seuls les aménagements dont le libellé ou l'explication les contiennent tous restent affichés. Les accents et les majuscules sont ignorés.
           </p>
         </div>
 
@@ -96,7 +96,21 @@ export default function CatalogueAmenagements() {
                     <span className={`shrink-0 text-xs font-semibold px-1.5 py-0.5 rounded ${a.type === 'AU' ? 'bg-teal/10 text-teal' : 'bg-orange/10 text-orange'}`}>
                       {a.type}
                     </span>
-                    <span>{a.libelle}</span>
+                    <div className="min-w-0 flex-1">
+                      <span>{a.libelle}</span>
+                      {a.explication && (
+                        <details className="mt-1 text-[color:var(--text2)]">
+                          <summary className="cursor-pointer text-teal text-sm">Pourquoi cet aménagement aide</summary>
+                          <p className="mt-1 pl-3 border-l-2 border-[color:var(--border)] text-sm leading-relaxed">{a.explication}</p>
+                          {a.explication_refs && (
+                            <details className="mt-1 pl-3">
+                              <summary className="cursor-pointer text-sm text-[color:var(--text3)]">Références scientifiques</summary>
+                              <p className="mt-1 text-sm text-[color:var(--text3)] whitespace-pre-line">{a.explication_refs}</p>
+                            </details>
+                          )}
+                        </details>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>

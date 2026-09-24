@@ -120,7 +120,7 @@ export function useCatalogueAdmin() {
     queryFn: async () => {
       const [{ data: chapitres, error: e1 }, { data: amenagements, error: e2 }] = await Promise.all([
         supabase.from('ar_chapitres').select('id, ordre, titre').order('ordre'),
-        supabase.from('ar_amenagements').select('id, chapitre_id, ordre, libelle, type, actif').order('ordre'),
+        supabase.from('ar_amenagements').select('id, chapitre_id, ordre, libelle, type, actif, explication, explication_refs').order('ordre'),
       ]);
       if (e1) throw e1;
       if (e2) throw e2;
@@ -151,11 +151,13 @@ export function useCatalogueMutations() {
   };
 
   const majAmenagement = useMutation({
-    mutationFn: async ({ id, libelle, type, actif, chapitreId }) => {
+    mutationFn: async ({ id, libelle, type, actif, chapitreId, explication, explicationRefs }) => {
       const patch = {};
       if (libelle !== undefined) patch.libelle = libelle.trim();
       if (type !== undefined) patch.type = type;
       if (actif !== undefined) patch.actif = actif;
+      if (explication !== undefined) patch.explication = explication.trim() || null;
+      if (explicationRefs !== undefined) patch.explication_refs = explicationRefs.trim() || null;
       if (chapitreId !== undefined) {
         patch.chapitre_id = chapitreId;
         patch.ordre = await prochainOrdre(chapitreId);
@@ -167,10 +169,11 @@ export function useCatalogueMutations() {
   });
 
   const ajouterAmenagement = useMutation({
-    mutationFn: async ({ chapitreId, libelle, type }) => {
+    mutationFn: async ({ chapitreId, libelle, type, explication, explicationRefs }) => {
       const ordre = await prochainOrdre(chapitreId);
       const { error } = await supabase.from('ar_amenagements').insert({
         chapitre_id: chapitreId, ordre, libelle: libelle.trim(), type, actif: true,
+        explication: explication.trim(), explication_refs: explicationRefs?.trim() || null,
       });
       if (error) throw error;
     },

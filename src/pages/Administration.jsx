@@ -221,6 +221,28 @@ function SectionCatalogue() {
                         defaultValue={a.libelle}
                         onBlur={(e) => { if (e.target.value.trim() && e.target.value !== a.libelle) majAmenagement.mutate({ id: a.id, libelle: e.target.value }); }}
                       />
+                      <label className="block text-xs space-y-1">
+                        <span className="font-medium">Pourquoi cet aménagement aide {!a.explication && <span className="text-orange">· à rédiger</span>}</span>
+                        <textarea
+                          className="plai-input text-sm w-full"
+                          rows={3}
+                          defaultValue={a.explication ?? ''}
+                          placeholder="Ex. : Un texte aéré limite le nombre d'éléments à traiter en même temps ; l'œil retrouve plus vite où reprendre sa lecture."
+                          onBlur={(e) => { if (e.target.value !== (a.explication ?? '')) majAmenagement.mutate({ id: a.id, explication: e.target.value }); }}
+                        />
+                        <span className="text-[color:var(--text3)]">1 à 3 phrases, en termes de fonctionnement (attention, lecture, mémoire, organisation). Jamais d'étiquette diagnostique. Affiché aux enseignants dans le catalogue public.</span>
+                      </label>
+                      <label className="block text-xs space-y-1">
+                        <span className="font-medium">Références scientifiques (optionnel)</span>
+                        <textarea
+                          className="plai-input text-sm w-full"
+                          rows={2}
+                          defaultValue={a.explication_refs ?? ''}
+                          placeholder="Une référence par ligne, vérifiée dans le corpus RISS"
+                          onBlur={(e) => { if (e.target.value !== (a.explication_refs ?? '')) majAmenagement.mutate({ id: a.id, explicationRefs: e.target.value }); }}
+                        />
+                        <span className="text-[color:var(--text3)]">Affichées dans un second repli. Ne citez que ce qui est vérifié dans le RISS.</span>
+                      </label>
                       <div className="flex flex-wrap items-center gap-3 text-xs">
                         <label className="flex items-center gap-1">
                           Type
@@ -261,11 +283,28 @@ function SectionCatalogue() {
 function AjoutAmenagement({ chapitreId, onAdd }) {
   const [libelle, setLibelle] = useState('');
   const [type, setType] = useState('AR');
+  const [explication, setExplication] = useState('');
+  const [refs, setRefs] = useState('');
+  const pret = libelle.trim() && explication.trim();
   return (
     <form className="border border-dashed border-teal rounded p-2 space-y-2"
-      onSubmit={(e) => { e.preventDefault(); if (libelle.trim()) { onAdd({ chapitreId, libelle, type }); setLibelle(''); setType('AR'); } }}>
+      onSubmit={(e) => { e.preventDefault(); if (pret) { onAdd({ chapitreId, libelle, type, explication, explicationRefs: refs }); setLibelle(''); setType('AR'); setExplication(''); setRefs(''); } }}>
       <textarea className="plai-input text-sm w-full" rows={2} placeholder="Nouvel aménagement pour ce chapitre"
         value={libelle} onChange={(e) => setLibelle(e.target.value)} />
+      <label className="block text-xs space-y-1">
+        <span className="font-medium">Pourquoi cet aménagement aide (obligatoire)</span>
+        <textarea className="plai-input text-sm w-full" rows={3}
+          placeholder="Ex. : Des consignes découpées en étapes courtes allègent la mémoire de travail : l'élève n'a plus à retenir toute la démarche pendant qu'il l'exécute."
+          value={explication} onChange={(e) => setExplication(e.target.value)} />
+        <span className="text-[color:var(--text3)]">1 à 3 phrases, en termes de fonctionnement (attention, lecture, mémoire, organisation). Jamais d'étiquette diagnostique. Les enseignants la lisent dans le catalogue public pour comprendre ce que l'aménagement compense.</span>
+      </label>
+      <label className="block text-xs space-y-1">
+        <span className="font-medium">Références scientifiques (optionnel)</span>
+        <textarea className="plai-input text-sm w-full" rows={2}
+          placeholder="Une référence par ligne, vérifiée dans le corpus RISS"
+          value={refs} onChange={(e) => setRefs(e.target.value)} />
+        <span className="text-[color:var(--text3)]">Affichées dans un second repli du catalogue. Ne citez que ce qui est vérifié dans le RISS.</span>
+      </label>
       <div className="flex items-center gap-3 text-xs">
         <label className="flex items-center gap-1">
           Type
@@ -274,7 +313,7 @@ function AjoutAmenagement({ chapitreId, onAdd }) {
             <option value="AR">AR — raisonnable</option>
           </select>
         </label>
-        <button className="plai-btn" type="submit" disabled={!libelle.trim()}>Ajouter</button>
+        <button className="plai-btn" type="submit" disabled={!pret}>Ajouter</button>
       </div>
     </form>
   );
