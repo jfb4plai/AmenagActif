@@ -1,18 +1,22 @@
 import { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 import { supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
 import ChampMotDePasse from '../components/ChampMotDePasse.jsx';
 
 export default function Login() {
   const { session, ready } = useAuth();
+  const location = useLocation();
   const [email, setEmail] = useState('');
   const [mdp, setMdp] = useState('');
   const [erreur, setErreur] = useState(null);
   const [info, setInfo] = useState(null);
   const [envoi, setEnvoi] = useState(false);
 
-  if (ready && session) return <Navigate to="/" replace />;
+  // Retour à la page demandée avant la connexion (posée par RequireAuth) ; chemin interne uniquement.
+  const from = location.state?.from;
+  const retour = typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') && from !== '/connexion' ? from : '/';
+  if (ready && session) return <Navigate to={retour} replace />;
 
   async function soumettre(e) {
     e.preventDefault();
