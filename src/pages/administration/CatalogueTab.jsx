@@ -10,6 +10,8 @@ export default function CatalogueTab() {
   const { data } = useCatalogueAdmin();
   const { majAmenagement, ajouterAmenagement, ajouterChapitre, supprimerAmenagement, supprimerChapitre, renommerChapitre } = useCatalogueMutations();
   const [ouvert, setOuvert] = useState(null);
+  const [ouverts, setOuverts] = useState(() => new Set()); // ids des aménagements dépliés (tous repliés par défaut)
+  const [recherche, setRecherche] = useState('');
   const [renomme, setRenomme] = useState(null); // id du chapitre dont le titre est en cours de modification
   const [usage, setUsage] = useState(null); // { type: 'amenagement' | 'chapitre', id, titre, refus? }
   const [verification, setVerification] = useState(false);
@@ -34,6 +36,11 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
   };
   const chapitres = data?.chapitres ?? [];
   const amenagements = data?.amenagements ?? [];
+  const mot = normaliserRecherche(recherche);
+  const correspond = (a) => !mot || normaliserRecherche(a.libelle).includes(mot);
+  const nbResultats = mot ? amenagements.filter(correspond).length : 0;
+  const basculer = (id) => setOuverts((prev) => { const s = new Set(prev); if (s.has(id)) s.delete(id); else s.add(id); return s; });
+  const toutReplier = () => { setOuvert(null); setOuverts(new Set()); };
 
   return (
     <section className="space-y-3">
@@ -49,10 +56,36 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
           Revoir la transmission aux autres apps (tout le catalogue, chapitre par chapitre)
         </Link>
       </p>
+      {/* Bloc flottant : reste visible sous la barre de navigation pendant le défilement du catalogue. */}
+      <div className="sticky top-[52px] z-30 -mx-2 px-3 py-3 rounded-lg space-y-2 bg-white"
+        style={{ border: '2px solid var(--teal)', boxShadow: '0 4px 12px rgba(0,0,0,0.12)' }}>
+        <label htmlFor="recherche-catalogue" className="block text-base font-semibold text-teal">
+          Rechercher un aménagement (AU ou AR) par son titre
+        </label>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <input id="recherche-catalogue" type="search" className="plai-input w-full max-w-md text-base"
+            style={{ borderColor: 'var(--teal)', borderWidth: 2 }}
+            placeholder="Tapez un mot du titre (ex : police, recto, temps)…"
+            value={recherche} onChange={(e) => setRecherche(e.target.value)} />
+          <button type="button" className="plai-btn text-base" onClick={toutReplier}
+            title="Referme tous les chapitres et tous les aménagements dépliés">
+            Tout replier
+          </button>
+          <p className="text-base font-semibold" aria-live="polite">
+            {mot ? `${nbResultats} résultat(s)` : ''}
+          </p>
+        </div>
+        <p className="text-sm text-[color:var(--text2)]">
+          Seuls les aménagements dont le titre contient ce mot restent affichés, dans tous les chapitres. Cliquez sur un titre pour le déplier et le modifier. Videz le champ pour revenir à la liste complète.
+        </p>
+      </div>
+      {mot && nbResultats === 0 && <p className="plai-empty">Aucun aménagement ne contient « {recherche.trim()} ».</p>}
       <div className="border border-[color:var(--border)] rounded divide-y divide-[color:var(--border)]">
         {chapitres.map((ch) => {
-          const items = amenagements.filter((a) => a.chapitre_id === ch.id);
-          const estOuvert = ouvert === ch.id;
+          const tous = amenagements.filter((a) => a.chapitre_id === ch.id);
+          const items = tous.filter(correspond);
+          if (mot && items.length === 0) return null;
+          const estOuvert = !!mot || ouvert === ch.id; // une recherche déplie les chapitres qui ont des résultats
           return (
             <div key={ch.id}>
               <div className="flex items-center gap-2 pr-3">
@@ -62,8 +95,9 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
                 <span>{ch.titre}</span>
                 <span className="text-sm text-[color:var(--text3)]">
                   {ch.est_dispositif
-                    ? `(dispositif : ${items.length} aménagement(s), AR ou AU selon la classe)`
-                    : `(${items.filter((i) => i.type === 'AU').length} AU · ${items.filter((i) => i.type === 'AR').length} AR)`}
+                    ? `(dispositif : ${tous.length} aménagement(s), AR ou AU selon la classe)`
+                    : `(${tous.filter((i) => i.type === 'AU').length} AU · ${tous.filter((i) => i.type === 'AR').length} AR)`}
+                {mot ? ` — ${items.length} résultat(s)` : ''}
                 </span>
               </button>
               <button type="button" className="underline text-teal text-sm shrink-0"
@@ -75,7 +109,7 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
                 Voir où c'est utilisé
               </button>
               <button type="button" className="underline text-red-600 text-sm shrink-0"
-                onClick={() => demanderSuppression({ type: 'chapitre', id: ch.id, titre: ch.titre }, `le chapitre « ${ch.titre} » et ses ${items.length} aménagement(s)`, supprimerChapitre)}
+                onClick={() => demanderSuppression({ type: 'chapitre', id: ch.id, titre: ch.titre }, `le chapitre « ${ch.titre} » et ses ${tous.length} aménagement(s)`, supprimerChapitre)}
                 disabled={supprimerChapitre.isPending || verification}>
                 Supprimer ce chapitre
               </button>
@@ -88,8 +122,23 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
               )}
               {estOuvert && (
                 <div className="px-3 pb-3 space-y-3">
-                  {items.map((a) => (
-                    <div key={a.id} className={`border rounded p-2 space-y-2 ${a.actif ? 'border-[color:var(--border)]' : 'border-dashed border-[color:var(--border)] opacity-60'}`}>
+                  {items.map((a) => {
+                    const deplie = ouverts.has(a.id);
+                    const typeAffiche = ch.est_dispositif ? 'AR/AU' : a.type;
+                    return (
+                    <div key={a.id} className={`rounded-lg bg-white ${a.actif ? '' : 'opacity-60'}`}
+                      style={{ border: `2px ${a.actif ? 'solid' : 'dashed'} var(--teal)`, boxShadow: '0 2px 6px rgba(0,0,0,0.10)' }}>
+                      <button type="button" className="w-full text-left px-3 py-2 flex items-start gap-2 text-base"
+                        style={deplie ? { background: 'rgba(15,110,86,0.08)' } : undefined}
+                        aria-expanded={deplie} onClick={() => basculer(a.id)}>
+                        <span aria-hidden="true">{deplie ? '▼' : '▶'}</span>
+                        <span className="shrink-0 px-2 rounded text-sm font-semibold text-white" style={{ background: a.type === 'AU' && !ch.est_dispositif ? 'var(--teal)' : '#f97316' }}>{typeAffiche}</span>
+                        <span className="font-medium" style={deplie ? undefined : { display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>
+                          {a.libelle}{a.actif ? '' : ' (inactif)'}
+                        </span>
+                      </button>
+                      {deplie && (
+                      <div className="p-2 space-y-2 border-t border-[color:var(--border)]">
                       <textarea
                         className="plai-input w-full"
                         style={{ fontSize: 16 }}
@@ -155,9 +204,12 @@ Supprimer définitivement ${quoi} ?`)) mutation.mutate({ id: cible.id });
                         </label>
                         <p id={`np-aide-${a.id}`} className="text-base text-[color:var(--text2)] mt-1">{AIDE_NE_PAS_TRANSMETTRE}</p>
                       </div>
+                      </div>
+                      )}
                     </div>
-                  ))}
-                  <AjoutAmenagement chapitreId={ch.id} estDispositif={ch.est_dispositif === true} onAdd={ajouterAmenagement.mutate} />
+                    );
+                  })}
+                  {!mot && <AjoutAmenagement chapitreId={ch.id} estDispositif={ch.est_dispositif === true} onAdd={ajouterAmenagement.mutate} />}
                 </div>
               )}
             </div>
@@ -243,6 +295,11 @@ function FenetreUsage({ cible, onClose }) {
       </div>
     </div>
   );
+}
+
+// Insensible à la casse et aux accents (« règle » trouve « regle »).
+function normaliserRecherche(s) {
+  return String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 }
 
 const AIDE_NE_PAS_TRANSMETTRE = "Par défaut, un aménagement est transmis aux autres apps PLAI qui reçoivent le profil d'une classe. Cochez pour que celui-ci ne soit pas envoyé ; il reste visible dans la fiche AménagActif. Exemple : « Rédiger le cours en braille » révèle une déficience visuelle ; cochez pour ne pas l'envoyer aux autres apps. Dans l'écran « Transmission aux autres apps », cette même exception apparaît comme « Non transmis ».";

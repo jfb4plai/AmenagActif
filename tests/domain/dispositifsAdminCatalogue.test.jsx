@@ -87,12 +87,16 @@ describe('Administration : catalogue et dispositifs', () => {
   });
 
   const rendre = () => render(<MemoryRouter><CatalogueTab /></MemoryRouter>);
+  // Les aménagements sont repliés par défaut : déplier tous ceux du chapitre ouvert.
+  const deplierItems = () => screen.getAllByRole('button')
+    .filter((b) => b.getAttribute('aria-expanded') === 'false').forEach((b) => fireEvent.click(b));
 
   const usageUtilise = { vide: false, nbEleves: 1, nbClassesAU: 0, nbEcoles: 1, ecoles: [{ ecoleId: 'e1', ecole: 'Pitteurs', referents: [], classes: [{ annee: '2026-2027', classe: '5LA', au: [], eleves: [{ nom: 'Emilie D.', libelles: ['x'] }] }] }] };
 
   it('jamais coché : confirmation rassurante puis suppression ; annulation = rien', async () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
     const bouton = () => screen.getAllByRole('button', { name: 'Supprimer' })[0];
     const confirmer = vi.fn(() => false);
     vi.stubGlobal('confirm', confirmer);
@@ -111,6 +115,7 @@ describe('Administration : catalogue et dispositifs', () => {
     vi.stubGlobal('confirm', confirmer);
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
     fireEvent.click(screen.getAllByRole('button', { name: 'Supprimer' })[0]);
     const fenetre = await screen.findByRole('dialog');
     expect(within(fenetre).getByText(/Suppression impossible pour l'instant/)).toBeTruthy();
@@ -138,6 +143,7 @@ describe('Administration : catalogue et dispositifs', () => {
     expect(screen.getByText(/\(1 AU · 1 AR\)/)).toBeTruthy();
 
     fireEvent.click(screen.getByRole('button', { name: /Dispositif de régulation/ }));
+    deplierItems();
     expect(screen.queryAllByRole('combobox', { name: /Type/ })).toHaveLength(0);
     expect(screen.getAllByText('selon la classe (AR ou AU)')).toHaveLength(2);
   });
@@ -145,12 +151,14 @@ describe('Administration : catalogue et dispositifs', () => {
   it('chapitre ordinaire : sélecteur de type présent', () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
     expect(screen.getAllByRole('combobox', { name: /Type/ }).length).toBeGreaterThanOrEqual(2);
   });
 
   it('déplacer un item vers un dispositif envoie type AR', () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
     const selects = screen.getAllByRole('combobox', { name: /Chapitre/ });
     fireEvent.change(selects[0], { target: { value: 'd1' } });
     expect(h.majAmenagement.mutate).toHaveBeenCalledWith({ id: 'a1', chapitreId: 'd1', type: 'AR', verifierCochages: true });
@@ -160,6 +168,7 @@ describe('Administration : catalogue et dispositifs', () => {
     h.cat = { chapitres: [...chapitres, { id: 'c2', ordre: 2, titre: 'Évaluations', code: 'EVAL', est_dispositif: false }], amenagements };
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
     const selects = screen.getAllByRole('combobox', { name: /Chapitre/ });
     fireEvent.change(selects[0], { target: { value: 'c2' } });
     expect(h.majAmenagement.mutate).toHaveBeenCalledWith({ id: 'a1', chapitreId: 'c2' });
@@ -168,9 +177,38 @@ describe('Administration : catalogue et dispositifs', () => {
   it('sortir un item d’un dispositif : vérification des cochages', () => {
     rendre();
     fireEvent.click(screen.getByRole('button', { name: /Dispositif de régulation/ }));
+    deplierItems();
     const selects = screen.getAllByRole('combobox', { name: /Chapitre/ });
     fireEvent.change(selects[0], { target: { value: 'c1' } });
     expect(h.majAmenagement.mutate).toHaveBeenCalledWith({ id: 'x1', chapitreId: 'c1', verifierCochages: true });
+  });
+
+  it('aménagements repliés par défaut : seul le titre est visible, un clic déplie', () => {
+    rendre();
+    fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    expect(screen.getByText('Consignes courtes')).toBeTruthy();
+    const avant = screen.getAllByRole('combobox', { name: /Type/ }).length; // le formulaire d'ajout en compte déjà un
+    fireEvent.click(screen.getByRole('button', { name: /Consignes courtes/ }));
+    expect(screen.getAllByRole('combobox', { name: /Type/ })).toHaveLength(avant + 1);
+  });
+
+  it('recherche par titre (sans accents) : filtre, déplie les chapitres concernés, masque les autres', () => {
+    rendre();
+    fireEvent.change(screen.getByLabelText(/Rechercher un aménagement/), { target: { value: 'supplementaire' } });
+    expect(screen.getByText('Temps supplémentaire')).toBeTruthy();
+    expect(screen.queryByText('Consignes courtes')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Dispositif de régulation/ })).toBeNull();
+    expect(screen.getByText('1 résultat(s)')).toBeTruthy();
+  });
+
+  it('Tout replier : referme les chapitres et les aménagements dépliés', () => {
+    rendre();
+    fireEvent.click(screen.getByRole('button', { name: /Consignes/ }));
+    deplierItems();
+    expect(screen.getAllByRole('combobox', { name: /Chapitre/ }).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Tout replier' }));
+    expect(screen.queryByText('Consignes courtes')).toBeNull();
+    expect(screen.queryAllByRole('combobox', { name: /Chapitre/ })).toHaveLength(0);
   });
 
   it('création de chapitre : case dispositif transmise à la mutation', () => {
