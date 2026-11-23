@@ -59,8 +59,13 @@ export function piedFicheClasse(vm) {
  * Le « / » de « AR/AU » est interdit dans un nom de fichier : remplacé par « - ».
  */
 export function nomPdfFiche(vm) {
+  return nomPdf(vm.ecoleNom, 'AR-AU', vm.classeNom);
+}
+
+/** AménagActif-… : assemble les parties non vides, sans caractère interdit dans un nom de fichier. */
+export function nomPdf(...parties) {
   const propre = (s) => String(s ?? '').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-  return ['AménagActif', propre(vm.ecoleNom), 'AR-AU', propre(vm.classeNom)].filter(Boolean).join('-');
+  return ['AménagActif', ...parties.map(propre)].filter(Boolean).join('-');
 }
 
 /** Littéral de chaîne CSS sûr (guillemets, antislash, retours ligne). */

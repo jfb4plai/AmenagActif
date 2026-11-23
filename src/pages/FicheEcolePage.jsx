@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useEcoles, useAnnees, useEcoleGrid } from '../hooks/useEcoleGrid.js';
 import { useFicheClasse } from '../hooks/useFicheClasse.js';
 import FicheClasseView from '../components/fiche/FicheClasseView.jsx';
-import { imprimerFiche } from '../lib/imprimerFiche.js';
+import { imprimerFiche, nomPdf } from '../lib/imprimerFiche.js';
 import { useRole } from '../lib/auth.jsx';
 
 function FicheUneClasse({ classeId, showStatutEleve }) {
@@ -49,7 +49,7 @@ export default function FicheEcolePage() {
           <option value="">Année…</option>
           {annees.map((a) => <option key={a.id} value={a.id}>{a.libelle}</option>)}
         </select>
-        {ecoleActive && anneeActive && <button className="plai-btn" onClick={imprimerFiche}>Imprimer / Enregistrer en PDF</button>}
+        {ecoleActive && anneeActive && <button className="plai-btn" onClick={() => imprimerFiche(null, nomPdf(ecole?.implantation_nom || ecole?.nom, 'AR-AU', annees.find((a) => a.id === anneeActive)?.libelle))}>Imprimer / Enregistrer en PDF</button>}
       </div>
       {ecoleActive && anneeActive && ecole && <p className="font-semibold mb-2">{ecole.implantation_nom || ecole.nom}</p>}
       {ecoleActive && anneeActive && classes.map((c) => <FicheUneClasse key={c.id} classeId={c.id} showStatutEleve />)}

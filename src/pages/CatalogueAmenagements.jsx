@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../lib/auth.jsx';
-import { imprimerFiche } from '../lib/imprimerFiche.js';
+import { imprimerFiche, nomPdf } from '../lib/imprimerFiche.js';
 
 // Insensible à la casse et aux accents.
 const normaliser = (t) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -57,8 +57,8 @@ export default function CatalogueAmenagements() {
         {session && <Link to="/" className="text-sm text-teal underline no-print">← Retour à l'app</Link>}
         <header className="space-y-1">
           <div className="flex items-start justify-between gap-3">
-            <h1 className="text-xl font-semibold">Aménagements universels et raisonnables — liste complète</h1>
-            <button type="button" className="plai-btn no-print shrink-0" onClick={imprimerFiche}>
+            <h1 className="text-xl font-semibold">Aménagements Universels et Raisonnables — liste complète</h1>
+            <button type="button" className="plai-btn no-print shrink-0" onClick={() => imprimerFiche(null, nomPdf('AR-AU', 'liste complète'))}>
               Imprimer / Enregistrer en PDF
             </button>
           </div>
