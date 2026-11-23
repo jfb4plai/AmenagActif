@@ -3,7 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useFicheEleve } from '../hooks/useFicheEleve.js';
 import FicheEleveView from '../components/fiche/FicheEleveView.jsx';
 import { imprimerFiche } from '../lib/imprimerFiche.js';
-import { copierLien } from '../lib/copierLien.js';
+import { copierLien, copierPourExcel } from '../lib/copierLien.js';
 
 export default function FicheElevePage() {
   const { eleveId } = useParams();
@@ -23,7 +23,9 @@ export default function FicheElevePage() {
       <div className="flex flex-wrap items-center gap-3 no-print">
         <button className="plai-btn" onClick={imprimerFiche}>Imprimer / Enregistrer en PDF</button>
         <button className="plai-btn" onClick={copier}>Copier le lien « {libelle} »</button>
+        <button className="plai-btn" onClick={async () => setCopie(await copierPourExcel(window.location.href, libelle))}>Copier pour Excel</button>
         <span role="status" className="text-sm">
+          {copie === 'excel' && 'Formule copiée : collez-la dans une cellule Excel, elle affichera « ' + libelle + ' » en lien cliquable.'}
           {copie === 'riche' && 'Lien copié : collez-le dans un mail ou un document, il s’affichera sous le nom « ' + libelle + ' ».'}
           {copie === 'texte' && 'Lien copié en texte : « ' + libelle + ' : adresse ». Le nom cliquable n’est pas possible dans ce navigateur.'}
           {copie === 'echec' && <span className="plai-error">Copie impossible. Copiez l’adresse du navigateur.</span>}

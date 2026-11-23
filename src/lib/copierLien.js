@@ -1,3 +1,14 @@
+/** Copie une formule Excel français (collée dans une cellule : lien nommé cliquable). Texte brut uniquement. @returns {Promise<'excel'|'echec'>} */
+export async function copierPourExcel(url, libelle) {
+  try {
+    const q = (s) => s.replace(/"/g, '""');
+    await navigator.clipboard.writeText(`=LIEN_HYPERTEXTE("${q(encodeURI(url))}";"${q(libelle)}")`);
+    return 'excel';
+  } catch {
+    return 'echec';
+  }
+}
+
 /** Copie un lien dans le presse-papier (HTML cliquable si possible, sinon texte). @returns {Promise<'riche'|'texte'|'echec'>} */
 export async function copierLien(url, libelle) {
   try {
