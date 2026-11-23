@@ -11,7 +11,7 @@ export default function FicheClasseView({ vm, showStatutEleve = false, lienEleve
         <img src="/plai-logo.jpg" alt="PLAI" style={{ height: 40, width: 'auto' }} />
         <span>Date de mise à jour : {date}</span>
       </header>
-      <h1 className="text-center bg-gray-200 py-2 font-bold text-lg mb-4">Aménagements raisonnables — {vm.classeNom}</h1>
+      <h1 className="text-center bg-gray-200 py-2 font-bold text-lg mb-4">Aménagements Universels et Raisonnables — {vm.classeNom}</h1>
       <p className="text-sm text-gray-600 mb-4">
         {vm.ecoleNom} · {vm.anneeLibelle}
         {vm.classesSources && <> · Classes regroupées : {vm.classesSources.join(', ')}</>}

@@ -7,7 +7,7 @@ export default function FicheEleveView({ vm }) {
       </header>
       <p className="text-sm text-gray-600 mb-2">{vm.ecoleNom}</p>
       <h1 className="text-center bg-gray-200 py-2 font-bold text-lg mb-4">
-        Aménagements — {vm.eleveComplet}{' '}
+        Aménagements Universels et Raisonnables — {vm.eleveComplet}{' '}
         <span className="text-xs font-semibold px-1.5 py-0.5 rounded bg-white border border-gray-400 align-middle">{vm.statut}</span>
         {' '}({vm.classeNom})
       </h1>

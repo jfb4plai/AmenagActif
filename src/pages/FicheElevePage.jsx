@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useFicheEleve } from '../hooks/useFicheEleve.js';
 import FicheEleveView from '../components/fiche/FicheEleveView.jsx';
-import { imprimerFiche } from '../lib/imprimerFiche.js';
+import { imprimerFiche, nomPdfFiche } from '../lib/imprimerFiche.js';
 import { copierLien, copierPourExcel } from '../lib/copierLien.js';
 
 export default function FicheElevePage() {
@@ -21,7 +21,7 @@ export default function FicheElevePage() {
   return (
     <div className="plai-section space-y-3">
       <div className="flex flex-wrap items-center gap-3 no-print">
-        <button className="plai-btn" onClick={imprimerFiche}>Imprimer / Enregistrer en PDF</button>
+        <button className="plai-btn" onClick={() => imprimerFiche(null, nomPdfFiche(vm))}>Imprimer / Enregistrer en PDF</button>
         <button className="plai-btn" onClick={copier}>Copier le lien « {libelle} »</button>
         <button className="plai-btn" onClick={async () => setCopie(await copierPourExcel(window.location.href, libelle))}>Copier pour Excel</button>
         <span role="status" className="text-sm">

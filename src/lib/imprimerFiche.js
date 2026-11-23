@@ -8,7 +8,19 @@
  * droite = date d'édition + « Page n / N ». Le CSS statique ne peut pas lire ces textes,
  * d'où l'injection au moment d'imprimer (retirée à la fin).
  */
-export function imprimerFiche(pied) {
+export function imprimerFiche(pied, nomPdf) {
+  // nomPdf (optionnel) : le navigateur propose document.title comme nom du fichier PDF ;
+  // on le remplace le temps de l'impression, puis on le restaure (afterprint).
+  let retirerTitre = () => {};
+  if (typeof nomPdf === 'string' && nomPdf) {
+    const titreAvant = document.title;
+    document.title = nomPdf;
+    retirerTitre = () => {
+      document.title = titreAvant;
+      window.removeEventListener('afterprint', retirerTitre);
+    };
+    window.addEventListener('afterprint', retirerTitre);
+  }
   // appelé aussi comme onClick={imprimerFiche} : l'argument est alors un événement, pas un pied
   if (!pied || typeof pied.gauche !== 'string') {
     window.print();
@@ -40,6 +52,15 @@ export function dateEdition() {
 export function piedFicheClasse(vm) {
   const classes = vm.classesSources?.length ? vm.classesSources.join(', ') : vm.classeNom;
   return { gauche: [vm.ecoleNom, classes].filter(Boolean).join(' · '), dateEdition: dateEdition() };
+}
+
+/**
+ * Nom du PDF d'une fiche classe ou élève : AménagActif-école-AR-AU-classe.
+ * Le « / » de « AR/AU » est interdit dans un nom de fichier : remplacé par « - ».
+ */
+export function nomPdfFiche(vm) {
+  const propre = (s) => String(s ?? '').replace(/[\\/:*?"<>|\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return ['AménagActif', propre(vm.ecoleNom), 'AR-AU', propre(vm.classeNom)].filter(Boolean).join('-');
 }
 
 /** Littéral de chaîne CSS sûr (guillemets, antislash, retours ligne). */
