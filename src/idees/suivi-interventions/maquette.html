@@ -1,0 +1,412 @@
+<title>Maquette suivi des interventions</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* Maquette cliquable, hors de l'app : données fictives, rien n'est enregistré. Teal PLAI pour la structure, orange pour les avertissements. */
+:root{--bg:#faf9f7;--fg:#2c2c2a;--muted:#5f5e5a;--card:#fff;--line:#e3e0d8;--teal:#0f6e56;--teal-bg:#e1f5ee;--orange:#b4500a;--orange-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--mark:#ffe9a8;--mark-fg:#412402;
+--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161a19;--fg:#ecebe6;--muted:#b4b2a9;--card:#1e2423;--line:#343b39;--teal:#5dcaa5;--teal-bg:#04342c;--orange:#f0a35e;--orange-bg:#412402;--red:#f09595;--red-bg:#501313;--mark:#6b4e0a;--mark-fg:#faeeda;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161a19;--fg:#ecebe6;--muted:#b4b2a9;--card:#1e2423;--line:#343b39;--teal:#5dcaa5;--teal-bg:#04342c;--orange:#f0a35e;--orange-bg:#412402;--red:#f09595;--red-bg:#501313;--mark:#6b4e0a;--mark-fg:#faeeda;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.55;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 64px}
+#app{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.demo{background:var(--orange-bg);color:var(--mark-fg);border:1px solid var(--orange);border-radius:10px;padding:10px 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px}
+.demo strong{flex:1 1 260px}
+.demo label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:100%;min-width:0}
+.demo select{max-width:100%}
+select,input[type=text],input[type=date],input[type=time],textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+textarea{width:100%;min-height:90px;resize:vertical}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+nav.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0 12px}
+nav.bar .brand{font-family:var(--serif);font-size:22px;color:var(--teal);margin-right:8px}
+nav.bar a,nav.bar button.lk{background:none;border:0;font:inherit;color:var(--muted);cursor:pointer;padding:8px 2px;min-height:44px;text-decoration:none}
+nav.bar .on{color:var(--teal);font-weight:700;border-bottom:2px solid var(--teal)}
+nav.bar .who{margin-left:auto;color:var(--muted);font-size:14px}
+h1{font-size:24px;margin:0;font-weight:700}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 200px}
+.field>label,.lbl{font-weight:700;font-size:15px}
+.help{color:var(--muted);font-size:14px}
+.err{color:var(--red);font-size:14px;font-weight:700}
+.btn{font:inherit;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--teal);background:var(--card);color:var(--teal);cursor:pointer;font-weight:700}
+.btn.pri{background:var(--teal);color:var(--bg)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:36px;padding:4px 10px;font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--line);background:var(--card);border-radius:8px 8px 0 0;cursor:pointer;color:var(--muted)}
+.tabs button.on{border-color:var(--teal);color:var(--teal);font-weight:700;border-bottom-color:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer;background:var(--card)}
+.chip.sel{border-color:var(--teal);background:var(--teal-bg)}
+.chip input{width:20px;height:20px;accent-color:var(--teal)}
+.badge{font-size:12px;font-weight:700;border-radius:6px;padding:1px 7px;border:1px solid var(--line);color:var(--muted)}
+.badge.ipt{border-color:var(--teal);color:var(--teal)}
+.warn{background:var(--orange-bg);color:var(--mark-fg);border:1px solid var(--orange);border-radius:10px;padding:12px 14px}
+.ok{background:var(--teal-bg);border:1px solid var(--teal);border-radius:10px;padding:12px 14px}
+.denied{background:var(--red-bg);border:1px solid var(--red);border-radius:10px;padding:16px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:640px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+.paper{background:#fff;color:#1a1a1a;border:1px solid #bbb;border-radius:4px;padding:20px;font-family:Arial,sans-serif;font-size:14px}
+.paper table{min-width:560px;color:#1a1a1a}
+.paper th{color:#444}
+.paper td,.paper th{border-bottom:1px solid #ccc}
+.paper .conf{border:1px solid #333;padding:4px 8px;font-weight:700;margin:8px 0}
+mark{background:var(--mark);color:var(--mark-fg);border-radius:3px;padding:0 2px}
+pre.out{white-space:pre-wrap;font-family:var(--sans);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;font-size:15px}
+.muted{color:var(--muted)}
+.sp{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--teal);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;z-index:20}
+details.blk{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
+details.blk>summary{cursor:pointer;font-weight:700;min-height:32px}
+</style>
+<div id="app"></div>
+<script>
+(function(){
+var ECOLE='École test', CLASSE='5LA';
+var ELEVES=[
+ {id:1,p:'Zoé',i:'T.',s:'IPT'},{id:2,p:'Hugo',i:'B.',s:'IPT'},{id:3,p:'Inès',i:'M.',s:'PAR'},{id:4,p:'Noah',i:'D.',s:'IPT'},
+ {id:5,p:'Lina',i:'V.',s:'PAR'},{id:6,p:'Tom',i:'R.',s:'IPT'},{id:7,p:'Maya',i:'K.',s:'PAR'},{id:8,p:'Adam',i:'L.',s:'IPT'}];
+var COMPTES=[{id:'AM',n:'A.M.',r:'Agent accompagnant'},{id:'CD',n:'C.D.',r:'Agent accompagnant'},{id:'EF',n:'E.F.',r:'Référent PLAI'}];
+var COURS_DEF=['Remédiation','Français','Maths','Sciences','Géographie','Coiffure','Atelier pâtisserie','Histoire'];
+var COURS_ECOLE_DEF=COURS_DEF.concat(['Éducation physique']);
+var MOTIFS=['Table ronde','Conseil de classe','Réunion Intégration','Prise de contact intervenants extérieurs','Contact CPMS','Contact parents','Prise de contact stages','Échange collègue du pôle','Autres'];
+var PRES={oui:'Présent',non:'Absent',ext:'Activité extérieure'};
+var S={
+ role:'agent', cours:COURS_DEF.slice(), coursEcole:COURS_ECOLE_DEF.slice(), page:'suivi', tab:'saisir', eleveId:null, suiviActif:true, coches:{AM:true,CD:true,EF:true},
+ liste:[
+  {id:1,date:'2026-10-06',type:'pour',motif:'Table ronde',prec:'',eleves:[1,3,4,6],pres:{},debut:'',fin:'',acc:['AM','CD'],texte:"Table ronde avec les parents et le CPMS : plan d'aide validé pour le trimestre. Contact CPMS joignable au 04 123 45 67 pour la suite.",pistes:'Revoir le plan en décembre.',notes:{1:"A pris la parole spontanément.",3:"Les parents souhaitent un point en janvier."}},
+  {id:2,date:'2026-10-08',type:'avec',cours:'Remédiation',eleves:[1,2,4],pres:{4:'non',5:'non'},debut:'10:15',fin:'11:05',acc:['AM'],texte:"Lecture à haute voix de l'énoncé, puis reformulation par l'élève : efficace sur les deux problèmes.",pistes:"Garder la reformulation orale avant chaque évaluation.",notes:{}},
+  {id:3,date:'2026-10-13',type:'avec',cours:'Français',eleves:[2],pres:{2:'oui'},debut:'14:00',fin:'14:50',acc:['CD'],texte:"Dictée préparée avec la grille de mots à surligner ; surligneur proposé.",pistes:'',notes:{2:"A choisi lui-même le surligneur jaune."}},
+  {id:4,date:'2026-10-20',type:'pour',motif:'Conseil de classe',prec:'',eleves:[1,2,4,6,8],pres:{6:'non'},debut:'',fin:'',acc:['AM','EF'],texte:"Conseil de classe de la première période : les aménagements restent d'application à l'oral comme à l'écrit.",pistes:'Rappeler les AR aux titulaires.',notes:{}},
+  {id:5,date:'2026-11-03',type:'pour',motif:'Contact parents',prec:'',eleves:[3],pres:{},debut:'',fin:'',acc:['AM'],texte:"Appel aux parents : retour sur la fatigue en fin de journée. École test, 5LA.",pistes:'',notes:{}},
+  {id:6,date:'2026-11-10',type:'avec',cours:'Maths',eleves:[3,5,7],pres:{3:'oui',5:'oui',7:'ext'},debut:'09:00',fin:'09:50',acc:['EF'],texte:"Tables de multiplication avec cartes à retourner : réponses plus rapides avec les cartes.",pistes:'',notes:{7:"Absente : activité extérieure."}}
+ ],
+ nextId:7, form:null, avert:null, filtre:{eleve:'',type:''}, sel:null, modal:null, relu:false, toast:'',
+ xl:null, fus:true
+};
+function today(){var d=new Date();return d.toISOString().slice(0,10)}
+function newForm(){return {date:today(),type:'',cours:'',coursAutre:'',motif:'',prec:'',eleves:[],pres:{},debut:'',fin:'',acc:['AM'],texte:'',pistes:'',notes:{},err:{}}}
+S.form=newForm();
+var XL=[
+ {d:'2026-10-06',e:'Zoé T.',t:'pour',m:'Table ronde',a:'AM, CD',x:'Table ronde avec les parents et le CPMS : plan d\'aide validé.'},
+ {d:'2026-10-06',e:'Inès M.',t:'pour',m:'Table ronde',a:'AM, CD',x:'Table ronde avec les parents et le CPMS : plan d\'aide validé.'},
+ {d:'2026-10-06',e:'Noah D.',t:'pour',m:'Table ronde',a:'AM, CD',x:'Table ronde avec les parents et le CPMS : plan d\'aide validé.'},
+ {d:'2026-10-06',e:'Tom R.',t:'pour',m:'Table ronde',a:'AM, CD',x:'Table ronde avec les parents et le CPMS : plan d\'aide validé.'},
+ {d:'2026-10-08',e:'Hugo B.',t:'avec',m:'Remédiation',a:'AM',x:'Reformulation orale de l\'énoncé : efficace.'},
+ {d:'2026-10-08',e:'Zoé T.',t:'avec',m:'Remédiation',a:'AM',x:'Reformulation orale de l\'énoncé : efficace.'},
+ {d:'2026-10-08',e:'Noah D.',t:'avec',m:'Remédiation',a:'AM',x:'Reformulation orale de l\'énoncé : efficace.'},
+ {d:'2026-10-13',e:'Hugo',t:'avec',m:'Français',a:'CD',x:'Dictée préparée avec grille de mots.'},
+ {d:'',e:'Maya K.',t:'avec',m:'Maths',a:'EF',x:'Cartes à retourner.'},
+ {d:'2026-11-03',e:'Inès M.',t:'pour',m:'Contact parents',a:'AM',x:'Appel aux parents : fatigue en fin de journée.'}
+];
+S.xl={map:{}};
+
+var $app=document.getElementById('app');
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function el(id){return ELEVES.filter(function(e){return e.id===id})[0]}
+function nm(e){return e.p+' '+e.i}
+function cn(id){return COMPTES.filter(function(c){return c.id===id})[0].n}
+function fd(d){if(!d)return '—';var p=d.split('-');return p[2]+'/'+p[1]+'/'+p[0]}
+function acces(){
+ if(!S.suiviActif)return false;
+ if(S.role==='admin')return true;
+ if(S.role==='agent')return !!S.coches.AM;
+ return false;
+}
+function libType(i){return i.type==='avec'?'Avec l\'élève':'Pour l\'élève'}
+function cl(i){return i.cours==='Autre'?(i.coursAutre||'Autre'):i.cours}
+function libSujet(i){var s=i.type==='avec'?cl(i):(i.motif+(i.prec?' ('+i.prec+')':''));return s+(i.type==='pour'&&i.cours?' — cours : '+cl(i):'')}
+function presTxt(i){var a=ELEVES.filter(function(e){return (i.pres[e.id]||'oui')!=='oui'});return a.length?a.map(function(e){return nm(e)+' : '+PRES[i.pres[e.id]].toLowerCase()+(i.eleves.indexOf(e.id)<0?' (non concerné)':'')}).join(' ; '):'Tous présents'}
+function accTxt(i){return i.acc.map(cn).join(', ')}
+function rxName(w){return new RegExp('(^|[^\\p{L}])('+w+')(?![\\p{L}])','giu')}
+
+function render(){
+ var h='';
+ h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong><label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
+ h+=nav();
+ if(S.page==='admin'&&S.role==='admin')h+=adminView();
+ else if(S.page==='saisie'&&S.role==='admin')h+=saisieView();
+ else if(S.page==='suivi')h+=suiviView();
+ else h+='<div class="card"><p class="muted">Choisir une page dans le menu.</p></div>';
+ if(S.modal)h+=modalView();
+ if(S.toast)h+='<div class="toast" role="status">'+esc(S.toast)+'</div>';
+ $app.innerHTML=h;
+}
+function nav(){
+ var r=S.role,h='<nav class="bar" aria-label="Menu principal"><span class="brand">AménagActif</span>';
+ if(r==='admin')h+='<button class="lk'+(S.page==='saisie'?' on':'')+'" data-act="page" data-v="saisie">Saisie</button>';
+ h+='<span class="muted" style="padding:8px 2px">Fiches</span>';
+ if((r==='agent'||r==='admin')&&S.suiviActif)h+='<button class="lk'+(S.page==='suivi'?' on':'')+'" data-act="page" data-v="suivi">Suivi</button>';
+ if(r==='admin')h+='<button class="lk'+(S.page==='admin'?' on':'')+'" data-act="page" data-v="admin">Administration</button>';
+ var who={agent:'Agent accompagnant',admin:'Administrateur',direction:'Direction'}[r];
+ h+='<span class="who">École test · '+who+'</span></nav>';
+ if(r==='direction'){h+='<div class="card"><h2>Vue de la direction</h2><p class="muted">Le lien « Suivi » n\'apparaît pas dans le menu.</p><button class="btn" data-act="adresse">Essayer l\'adresse /suivi directement</button></div>';if(S.page==='suivi'&&S.denied)h+='<div class="denied" role="alert"><h3>Accès refusé</h3><p>Le suivi des interventions n\'est pas accessible aux directions. En vrai, ce refus est appliqué côté serveur et en base, pas seulement à l\'écran.</p></div>';}
+ return h;
+}
+function suiviView(){
+ if(S.role==='direction')return '';
+ if(!acces()){
+  if(!S.suiviActif)return '<div class="card"><p>Le suivi des interventions n\'est pas activé pour cette école.</p></div>';
+  return '<div class="card"><h2>Suivi des interventions</h2><p>Aucune classe accessible. Un référent PLAI ou l\'administrateur doit vous cocher dans « Accompagnants de la classe ».</p></div>';
+ }
+ if(S.eleveId)return eleveView(el(S.eleveId));
+ var h='<div class="sp"><h1>Suivi — '+ESC_CL()+'</h1><span class="muted">École test · année 2026-2027</span></div>';
+ h+='<div class="tabs" role="tablist">'+['saisir:Saisir','liste:Liste de la classe','eleves:Élèves'].map(function(t){var p=t.split(':');return '<button role="tab" class="'+(S.tab===p[0]?'on':'')+'" data-act="tab" data-v="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>';
+ if(S.tab==='saisir')h+=formView();
+ else if(S.tab==='liste')h+=listeView();
+ else h+=elevesView();
+ return h;
+}
+function ESC_CL(){return 'classe '+CLASSE}
+function formView(){
+ var f=S.form,h='<div class="card" style="display:flex;flex-direction:column;gap:16px"><h2>Nouvelle intervention</h2>';
+ h+='<div class="row"><div class="field"><label for="f-date">Date</label><input type="date" id="f-date" data-in="date" value="'+esc(f.date)+'"><span class="help">Jour où l\'intervention a eu lieu.</span>'+er('date')+'</div>';
+ h+='<div class="field"><label for="f-type">Type</label><select id="f-type" data-act="ftype"><option value="">Choisir…</option><option value="avec"'+(f.type==='avec'?' selected':'')+'>Avec l\'élève</option><option value="pour"'+(f.type==='pour'?' selected':'')+'>Pour l\'élève</option></select><span class="help">Avec l\'élève : vous étiez auprès de lui. Pour l\'élève : réunion, contact, préparation, sans qu\'il soit présent.</span>'+er('type')+'</div>';
+ h+='<div class="field"><label for="f-cours">Cours pendant lequel a lieu l\'intervention'+(f.type==='avec'?'':' (facultatif)')+'</label><select id="f-cours" data-in="cours"><option value="">Choisir un cours</option>'+S.cours.map(function(c){return '<option'+(f.cours===c?' selected':'')+'>'+c+'</option>'}).join('')+'<option value="Autre"'+(f.cours==='Autre'?' selected':'')+'>Autre, à préciser</option></select><span class="help">Liste propre à cette classe, non exhaustive : choisissez « Autre, à préciser » si le cours n\'y figure pas. Obligatoire quand vous êtes avec l\'élève ; facultatif pour une réunion ou un contact. Sert à retrouver plus tard ce qui a été fait dans quelle matière.</span>'+er('cours')+'</div>';
+ if(f.cours==='Autre')h+='<div class="field"><label for="f-ca">Précision du cours</label><input type="text" id="f-ca" data-in="coursAutre" maxlength="100" value="'+esc(f.coursAutre)+'" placeholder="Ex. : atelier cuisine, étude dirigée"><span class="help">Nommez le cours en quelques mots. Il n\'est pas ajouté à la liste de la classe.</span>'+er('coursAutre')+'</div>';
+ if(f.type==='pour'){h+='<div class="field"><label for="f-motif">Motif</label><select id="f-motif" data-act="fmotif"><option value="">Choisir un motif</option>'+MOTIFS.map(function(c){return '<option'+(f.motif===c?' selected':'')+'>'+c+'</option>'}).join('')+'</select><span class="help">Détermine le titre de l\'entrée dans le document de réunion.</span>'+er('motif')+'</div>';
+  if(f.motif==='Autres')h+='<div class="field"><label for="f-prec">Précision</label><input type="text" id="f-prec" data-in="prec" maxlength="100" value="'+esc(f.prec)+'" placeholder="Ex. : visite d\'une école de promotion sociale"><span class="help">Nommez le motif en quelques mots.</span>'+er('prec')+'</div>';}
+ h+='</div>';
+ h+='<div><div class="sp"><span class="lbl">Élèves de la classe : concerné et présence</span><span class="chips"><button class="btn sm" data-act="sel" data-v="tous">Tous</button><button class="btn sm" data-act="sel" data-v="aucun">Aucun</button><button class="btn sm" data-act="sel" data-v="IPT">Tous les IPT</button><button class="btn sm" data-act="sel" data-v="PAR">Tous les PAR</button></span></div><div class="chips" style="margin-top:8px">';
+ h+='</div><div class="tw" style="margin-top:8px"><table style="min-width:420px"><thead><tr><th>Élève</th><th>Concerné</th><th>Présence</th></tr></thead><tbody>';
+ ELEVES.forEach(function(e){var v=f.pres[e.id]||'oui',blocked=f.type==='avec'&&v!=='oui',on=!blocked&&f.eleves.indexOf(e.id)>=0;h+='<tr><td>'+esc(nm(e))+' <span class="badge'+(e.s==='IPT'?' ipt':'')+'">'+e.s+'</span></td><td><input type="checkbox" data-act="toggle" data-v="'+e.id+'" aria-label="Concerné : '+esc(nm(e))+'"'+(on?' checked':'')+(blocked?' disabled':'')+' style="width:22px;height:22px;accent-color:var(--teal)">'+(blocked?' <span class="help">Absent : non concerné</span>':'')+'</td><td><select data-act="pres" data-v="'+e.id+'" aria-label="Présence de '+esc(nm(e))+'">'+Object.keys(PRES).map(function(k){return '<option value="'+k+'"'+(v===k?' selected':'')+'>'+PRES[k]+'</option>'}).join('')+'</select></td></tr>'});
+ h+='</tbody></table></div><span class="help">Concerné : l\'élève est visé par l\'intervention. Présence : à noter pour tous les élèves de la classe. Une absence est un fait enregistré même si l\'élève n\'est pas concerné ; un élève présent et non concerné n\'est pas enregistré. Avec l\'élève : un élève absent ou en activité extérieure ne peut pas être concerné.</span>'+er('eleves')+'</div>';
+ h+='<div class="row"><div class="field" style="flex:0 1 150px"><label for="f-deb">Début</label><input type="time" id="f-deb" data-in="debut" value="'+esc(f.debut)+'"></div><div class="field" style="flex:0 1 150px"><label for="f-fin">Fin</label><input type="time" id="f-fin" data-in="fin" value="'+esc(f.fin)+'">'+er('fin')+'</div><div class="field"><span class="help" style="margin-top:28px">Facultatif. Sert au total d\'heures d\'accompagnement.</span></div></div>';
+ h+='<div><span class="lbl">Accompagnants</span><div class="chips" style="margin-top:6px">'+COMPTES.map(function(c){var on=f.acc.indexOf(c.id)>=0;return '<label class="chip'+(on?' sel':'')+'"><input type="checkbox" data-act="acc" data-v="'+c.id+'"'+(on?' checked':'')+'>'+c.n+'</label>'}).join('')+'</div><span class="help">Soi-même par défaut. Ajoutez les personnes qui ont fait cette intervention avec vous.</span></div>';
+ var tl=f.type==='avec'?'Intervention (quoi, outil proposé, efficacité)':'Intervention (qui, quoi, synthèse, précisions utiles)';
+ var ph=f.type==='avec'?'Ex. : lecture à haute voix de l\'énoncé, puis reformulation par l\'élève : efficace sur deux problèmes.':'Ex. : table ronde avec les parents et le CPMS : plan d\'aide validé pour le deuxième trimestre.';
+ h+='<div class="field"><label for="f-texte">'+tl+'</label><textarea id="f-texte" data-in="texte" maxlength="2000" placeholder="'+esc(ph)+'">'+esc(f.texte)+'</textarea><span class="help">Texte commun à tous les élèves cochés : restez général, ne citez aucun élève. Il apparaît tel quel dans le document de chacun d\'eux.</span>'+er('texte')+'</div>';
+ h+='<div class="field"><label for="f-pistes">Pistes pour la suite (facultatif)</label><textarea id="f-pistes" data-in="pistes" maxlength="1000" placeholder="Ex. : reprendre la consigne orale avant chaque évaluation">'+esc(f.pistes)+'</textarea><span class="help">Pistes, points d\'attention, contexte de la classe. Texte commun aussi.</span></div>';
+ if(f.eleves.length){h+='<details class="blk"><summary>Note individuelle par élève (facultatif)</summary><div class="cols" style="margin-top:10px">'+f.eleves.map(function(id){return '<div class="field"><label for="n'+id+'">'+esc(nm(el(id)))+'</label><textarea id="n'+id+'" data-note="'+id+'" maxlength="500" placeholder="Ex. : a demandé lui-même à utiliser la règle" style="min-height:64px">'+esc(f.notes[id]||'')+'</textarea></div>'}).join('')+'</div><span class="help">Visible seulement dans le document de CET élève. Jamais dans celui d\'un autre.</span></details>'}
+ if(S.avert)h+='<div class="warn" role="alert"><strong>Contrôle des prénoms.</strong> Le texte semble citer '+S.avert.map(esc).join(', ')+'. Ce texte apparaît dans le document de chaque élève coché.<div class="row" style="margin-top:10px"><button class="btn" data-act="corriger">Corriger</button><button class="btn" data-act="forcer">Enregistrer quand même</button></div></div>';
+ h+='<div class="row"><button class="btn pri" data-act="save">Enregistrer</button><button class="btn" data-act="reset">Vider le formulaire</button></div></div>';
+ return h;
+}
+function er(k){var m=S.form.err[k];return m?'<span class="err" role="alert">'+esc(m)+'</span>':''}
+function filtrees(){return S.liste.filter(function(i){return (!S.filtre.eleve||i.eleves.indexOf(+S.filtre.eleve)>=0||(i.pres[+S.filtre.eleve]||'oui')!=='oui')&&(!S.filtre.type||i.type===S.filtre.type)}).sort(function(a,b){return a.date<b.date?1:-1})}
+function listeView(){
+ var l=filtrees(),h='<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row"><div class="field" style="flex:0 1 220px"><label for="fl-e">Élève</label><select id="fl-e" data-act="fel"><option value="">Tous</option>'+ELEVES.map(function(e){return '<option value="'+e.id+'"'+(+S.filtre.eleve===e.id?' selected':'')+'>'+esc(nm(e))+'</option>'}).join('')+'</select></div><div class="field" style="flex:0 1 200px"><label for="fl-t">Type</label><select id="fl-t" data-act="ftt"><option value="">Tous</option><option value="avec"'+(S.filtre.type==='avec'?' selected':'')+'>Avec l\'élève</option><option value="pour"'+(S.filtre.type==='pour'?' selected':'')+'>Pour l\'élève</option></select></div></div>';
+ h+='<div class="sp"><span aria-live="polite"><strong>'+l.length+'</strong> interventions</span><button class="btn" data-act="exp-classe">Export pseudonymisé de cette sélection</button></div>';
+ h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Présence</th><th>Accompagnants</th><th>Intervention</th></tr></thead><tbody>';
+ l.forEach(function(i){var els=i.eleves.length>3?'<span title="'+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'">'+i.eleves.length+' élèves</span>':esc(i.eleves.map(function(x){return nm(el(x))}).join(', '));
+  var hh=(i.debut&&i.fin)?'<br><span class="muted">'+i.debut+'–'+i.fin+'</span>':'';
+  h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+hh+'</td><td>'+esc(libSujet(i))+'</td><td>'+els+'</td><td>'+esc(presTxt(i))+'</td><td>'+esc(accTxt(i))+'</td><td>'+esc(i.texte.length>90?i.texte.slice(0,90)+'…':i.texte)+'</td></tr>'});
+ h+='</tbody></table></div><span class="help">Dans l\'application, un clic sur une ligne rouvre le formulaire pour la modifier ; tout accompagnant coché peut corriger une entrée d\'un autre.</span></div>';
+ return h;
+}
+function elevesView(){
+ var h='<div class="card"><h2>Élèves de la classe</h2><div class="tw"><table><thead><tr><th>Élève</th><th>Statut</th><th>Interventions</th><th></th></tr></thead><tbody>';
+ ELEVES.forEach(function(e){var n=S.liste.filter(function(i){return i.eleves.indexOf(e.id)>=0}).length;h+='<tr><td>'+esc(nm(e))+'</td><td><span class="badge'+(e.s==='IPT'?' ipt':'')+'">'+e.s+'</span></td><td>'+n+'</td><td><button class="btn sm" data-act="eleve" data-v="'+e.id+'">Ouvrir le suivi</button></td></tr>'});
+ return h+'</tbody></table></div></div>';
+}
+function eleveView(e){
+ var l=S.liste.filter(function(i){return i.eleves.indexOf(e.id)>=0||(i.pres[e.id]||'oui')!=='oui'}).sort(function(a,b){return a.date<b.date?-1:1});
+ if(!S.sel)S.sel={};
+ l.forEach(function(i){if(!(i.id in S.sel))S.sel[i.id]=true});
+ var h='<div class="sp"><h1>Suivi de '+esc(nm(e))+' <span class="badge'+(e.s==='IPT'?' ipt':'')+'">'+e.s+'</span></h1><button class="btn" data-act="retour">Retour à la classe</button></div>';
+ h+='<div class="card" style="display:flex;flex-direction:column;gap:12px"><p class="muted" style="margin:0">Toutes les interventions où cet élève est coché, individuelles et collectives, de la plus ancienne à la plus récente. Décochez les lignes à écarter.</p>';
+ h+='<div class="tw"><table><thead><tr><th>Inclure</th><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Présence</th><th>Accompagnants</th><th>Intervention</th><th>Note de l\'élève</th></tr></thead><tbody>';
+ l.forEach(function(i){var conc=i.eleves.indexOf(e.id)>=0,col=i.eleves.length>1,pr=PRES[i.pres[e.id]||'oui'];h+='<tr><td><input type="checkbox" aria-label="Inclure la ligne du '+fd(i.date)+'" data-act="selrow" data-v="'+i.id+'"'+(S.sel[i.id]?' checked':'')+' style="width:20px;height:20px;accent-color:var(--teal)"></td><td>'+fd(i.date)+'</td><td>'+libType(i)+(conc&&col?'<br><span class="muted">Intervention avec d\'autres élèves</span>':'')+'</td><td>'+esc(libSujet(i))+'</td><td>'+pr+(conc?'':' <span class="badge">non concerné</span>')+'</td><td>'+(conc?esc(accTxt(i)):'')+'</td><td>'+(conc?esc(i.texte)+(i.pistes?'<br><span class="muted">Pistes : '+esc(i.pistes)+'</span>':''):'<em class="muted">Contenu non affiché : l\'élève n\'est pas concerné.</em>')+'</td><td>'+(conc?esc(i.notes[e.id]||''):'')+'</td></tr>'});
+ h+='</tbody></table></div><div class="row"><button class="btn pri" data-act="doc" data-v="'+e.id+'">Document de réunion</button><button class="btn" data-act="exp-eleve" data-v="'+e.id+'">Export pseudonymisé</button></div></div>';
+ return h;
+}
+function modalView(){
+ var m=S.modal,h='<div class="card" style="border:2px solid var(--teal)" id="modal"><div class="sp"><h2>'+(m.kind==='doc'?'Aperçu — document de réunion':'Aperçu — export pseudonymisé')+'</h2><button class="btn sm" data-act="close">Fermer</button></div>';
+ if(m.kind==='doc')h+=docHtml(m);else h+=expHtml(m);
+ return h+'</div>';
+}
+function docHtml(m){
+ var e=el(m.id),l=S.liste.filter(function(i){return (i.eleves.indexOf(e.id)>=0||(i.pres[e.id]||'oui')!=='oui')&&S.sel[i.id]}).sort(function(a,b){return a.date<b.date?-1:1});
+ var h='<div class="paper"><h3 style="font-size:18px">Suivi des interventions — '+esc(nm(e))+'</h3><div>'+ECOLE+' · classe '+CLASSE+' · année 2026-2027 · généré le '+fd(today())+'</div><div class="conf">Document confidentiel — destiné à la réunion du ____</div>';
+ h+='<div style="overflow-x:auto"><table><thead><tr><th>Date</th><th>Type</th><th>Cours / motif</th><th>Présence</th><th>Accompagnants</th><th>Intervention</th><th>Note</th></tr></thead><tbody>';
+ l.forEach(function(i){var conc=i.eleves.indexOf(e.id)>=0;h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+(conc&&i.eleves.length>1?'<br><em>avec d\'autres élèves</em>':'')+'</td><td>'+esc(libSujet(i))+'</td><td>'+PRES[i.pres[e.id]||'oui']+(conc?'':' (non concerné)')+'</td><td>'+(conc?esc(accTxt(i)):'')+'</td><td>'+(conc?esc(i.texte)+(i.pistes?'<br><em>Pistes : '+esc(i.pistes)+'</em>':''):'')+'</td><td>'+(conc?esc(i.notes[e.id]||''):'')+'</td></tr>'});
+ h+='</tbody></table></div><p style="font-size:12px;color:#444">Édité par AménagActif · page 1/1</p></div>';
+ h+='<p class="help" style="margin-top:8px">Ce document ne contient aucun nom d\'autre élève, ni la note individuelle d\'un autre élève, ni le nombre d\'élèves d\'une intervention collective. Relire : un texte commun peut citer un autre élève.</p>';
+ return h;
+}
+function pseudo(list,ctx){
+ var codes={},n=0,counts={prenoms:0,dates:0,contacts:0,lieux:0,accomp:0};
+ function code(id){if(!codes[id]){n++;codes[id]='Élève '+n}return codes[id]}
+ list.forEach(function(i){i.eleves.forEach(code)});
+ var alt=[];
+ ELEVES.forEach(function(e){alt.push({rx:e.p,f:function(){counts.prenoms++;return code(e.id)}})});
+ function rep(t){
+  var parts=[],out=esc(t),plain=String(t);
+  var pats=[
+   [/\b0\d{1,2}[\s.\/]?\d{2,3}[\s.]?\d{2}[\s.]?\d{2}\b/g,function(){counts.contacts++;return '[téléphone]'}],
+   [/[\w.+-]+@[\w-]+\.[\w.]+/g,function(){counts.contacts++;return '[courriel]'}],
+   [/\b\d{1,2}\/\d{1,2}\/\d{4}\b/g,function(){counts.dates++;return '[date]'}],
+   [new RegExp(ECOLE.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g'),function(){counts.lieux++;return '[école]'}],
+   [new RegExp('\\b'+CLASSE+'\\b','g'),function(){counts.lieux++;return '[classe]'}],
+   [/\b[A-Z]\.[A-Z]\./g,function(){counts.accomp++;return 'Accompagnant'}]
+  ];
+  var big=pats.map(function(p){return '('+p[0].source+')'});
+  var names=ELEVES.map(function(e){return '(?:'+e.p+')(?:\\s'+e.i.replace('.','\\.')+')?'});
+  var nameRx=new RegExp('(^|[^\\p{L}])('+names.join('|')+')(?![\\p{L}])','gu');
+  function run(src,html){
+   var s=html?esc(src):src;
+   pats.forEach(function(p){s=s.replace(p[0],function(){var r=p[1]();return html?'<mark>'+r+'</mark>':r})});
+   s=s.replace(nameRx,function(m,pre,nom){var e=ELEVES.filter(function(x){return nom.indexOf(x.p)===0})[0];counts.prenoms++;var r=code(e.id);return pre+(html?'<mark>'+r+'</mark>':r)});
+   return s;
+  }
+  var rh=run(t,true),snap=JSON.parse(JSON.stringify(counts)),rp=run(t,false);
+  Object.keys(snap).forEach(function(k){counts[k]=snap[k]});
+  return {html:rh,plain:rp};
+ }
+ var htmlL=[],plainL=[];
+ list.forEach(function(i){
+  var mois=i.date.slice(0,7);counts.dates++;
+  var conc=!ctx||i.eleves.indexOf(ctx)>=0,sujet=libSujet(i);
+  var abs=ELEVES.filter(function(e){return (i.pres[e.id]||'oui')!=='oui'&&(!ctx||e.id===ctx)});
+  var absTxt=abs.map(function(e){return code(e.id)+' '+PRES[i.pres[e.id]].toLowerCase()+(i.eleves.indexOf(e.id)<0?' (non concerné)':'')});
+  if(!conc){
+   htmlL.push('<div style="margin-bottom:14px"><strong>[<mark>'+mois+'</mark>] '+libType(i)+' · '+esc(sujet)+'</strong><br>Absence : '+absTxt.join(', ')+' <span class="muted">(contenu non affiché)</span></div>');
+   plainL.push('['+mois+'] '+libType(i)+' · '+sujet+'\nAbsence : '+absTxt.join(', ')+' (contenu non affiché)');
+   return;
+  }
+  var els=i.eleves.map(code).join(', ');
+  var t=rep(i.texte),p=rep(i.pistes||'');
+  var notes=i.eleves.filter(function(id){return i.notes[id]&&(!ctx||id===ctx)}).map(function(id){var r=rep(i.notes[id]);return {c:code(id),h:r.html,p:r.plain}});
+  var pres=absTxt.length?' · absences : '+absTxt.join(', '):' · tous présents';
+  htmlL.push('<div style="margin-bottom:14px"><strong>[<mark>'+mois+'</mark>] '+libType(i)+' · '+esc(sujet)+'</strong><br>Concerne : '+els+esc(pres)+'<br>Intervention : '+t.html+(i.pistes?'<br>Pistes : '+p.html:'')+notes.map(function(x){return '<br>Note '+x.c+' : '+x.h}).join('')+'</div>');
+  plainL.push('['+mois+'] '+libType(i)+' · '+sujet+'\nConcerne : '+els+pres+'\nIntervention : '+t.plain+(i.pistes?'\nPistes : '+p.plain:'')+notes.map(function(x){return '\nNote '+x.c+' : '+x.p}).join(''));
+ });
+ return {html:htmlL.join(''),plain:'Interventions d\'accompagnement, '+n+' élève(s), année 2026-2027, données pseudonymisées.\n\n'+plainL.join('\n\n'),counts:counts,codes:codes};
+}
+function expHtml(m){
+ var l=m.list,r=pseudo(l,m.ctx);m.plain=r.plain;
+ var c=r.counts,h='<div class="warn" role="note"><strong>Pseudonymisé, pas anonyme :</strong> un détail rare peut encore identifier un élève. Relisez avant de confier ce texte à une IA. Le résultat de l\'IA est une proposition : relisez et corrigez-le. Passage facultatif par l\'Anonymiseur FWB local pour les résidus.</div>';
+ h+='<p class="help" style="margin:10px 0">Remplacements : '+c.prenoms+' prénoms, '+c.dates+' dates (mois seulement), '+c.contacts+' contacts, '+c.lieux+' noms d\'école ou de classe, '+c.accomp+' accompagnants.</p>';
+ h+='<div class="card" style="margin-bottom:10px"><span class="lbl">Correspondance (visible ici seulement, jamais dans le texte exporté)</span><div class="muted">'+Object.keys(r.codes).map(function(id){return esc(r.codes[id]+' = '+nm(el(+id)))}).join(' · ')+'</div></div>';
+ h+='<div style="border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)">'+r.html+'</div>';
+ h+='<div class="row" style="margin-top:12px;align-items:center"><label class="chip'+(S.relu?' sel':'')+'"><input type="checkbox" data-act="relu"'+(S.relu?' checked':'')+'>J\'ai relu</label><button class="btn pri" data-act="copier"'+(S.relu?'':' disabled')+'>Copier le texte</button></div><p class="help">Le bouton « Copier » reste inactif tant que la case « J\'ai relu » n\'est pas cochée. L\'application n\'appelle aucune IA.</p>';
+ return h;
+}
+function saisieView(){
+ var h='<div class="sp"><h1>Saisie — classe '+CLASSE+'</h1><span class="muted">École test</span></div><div class="card"><label class="lbl">Référent(s) PLAI de la classe</label><p class="muted" style="margin:4px 0">Texte libre, affiché sur la fiche classe. Inchangé.</p></div>';
+ h+='<div class="card"><h2>Accompagnants de la classe</h2><div class="chips">'+COMPTES.map(function(c){var on=S.coches[c.id];return '<label class="chip'+(on?' sel':'')+'"><input type="checkbox" data-act="coche" data-v="'+c.id+'"'+(on?' checked':'')+'>'+c.n+' <span class="muted">'+c.r+'</span></label>'}).join('')+'</div><p class="help">Ces personnes peuvent lire et modifier le suivi des interventions de cette classe. Les directions et les enseignants n\'y ont jamais accès. À revoir à chaque rentrée et quand un accompagnant change de classe. Seul un référent PLAI ou l\'administrateur peut modifier cette liste. Essayez de décocher A.M., puis de passer en « Agent accompagnant ».</p></div>';
+ var manq=S.coursEcole.filter(function(c){return S.cours.indexOf(c)<0});
+ h+='<div class="card"><h2>Cours de la classe</h2><div class="chips">'+S.cours.map(function(c,ix){return '<span class="chip">'+esc(c)+' <button class="btn sm" data-act="cdel" data-v="'+ix+'" aria-label="Retirer '+esc(c)+'">Retirer</button></span>'}).join('')+'</div><div class="row" style="margin-top:10px;align-items:end"><div class="field" style="flex:0 1 280px"><label for="nc">Ajouter un cours</label><input type="text" id="nc" maxlength="60" placeholder="Ex. : Atelier cuisine"></div><button class="btn" data-act="cadd">Ajouter</button></div><div class="row" style="margin-top:10px;align-items:center"><button class="btn" data-act="cecole"'+(manq.length?'':' disabled')+'>Ajouter les nouveaux cours de l\'école ('+manq.length+')</button><span class="help">'+(manq.length?esc(manq.join(', ')):'Aucun nouveau cours dans la liste de l\'école.')+'</span></div><p class="help">Liste propre à cette classe, non exhaustive, copiée de la liste de l\'école à la création de la classe. À la reprise d\'année, elle est reprise de l\'année précédente. Elle alimente le choix « Cours » du formulaire ; un accompagnant peut toujours choisir « Autre, à préciser ». Seul un référent PLAI ou l\'administrateur la modifie.</p></div>';
+ return h;
+}
+function xlRows(){
+ return XL.map(function(r,ix){
+  var map=S.xl.map[ix];
+  var cand=ELEVES.filter(function(e){return nm(e)===r.e})[0];
+  var elv=cand?cand.id:(map||null);
+  var st=!r.d?'a_corriger':(elv?'prete':'a_rapprocher');
+  return {ix:ix,r:r,elv:elv,st:st};
+ });
+}
+function adminView(){
+ var rows=xlRows(),h='<h1>Administration</h1><div class="card"><h2>Écoles</h2><label class="chip'+(S.suiviActif?' sel':'')+'"><input type="checkbox" data-act="actif"'+(S.suiviActif?' checked':'')+'>Suivi des interventions — École test</label><p class="help">Décoché : le lien « Suivi » disparaît pour tous les comptes de l\'école, et aucune page ni appel serveur ne répond.</p></div>';
+ h+='<div class="card"><h2>Liste de cours de l\'école (liste de départ)</h2><div class="chips">'+S.coursEcole.map(function(c,ix){return '<span class="chip">'+esc(c)+' <button class="btn sm" data-act="ecdel" data-v="'+ix+'" aria-label="Retirer '+esc(c)+' de la liste de l\'école">Retirer</button></span>'}).join('')+'</div><div class="row" style="margin-top:10px;align-items:end"><div class="field" style="flex:0 1 280px"><label for="nec">Ajouter un cours à la liste de l\'école</label><input type="text" id="nec" maxlength="60" placeholder="Ex. : Éducation physique"></div><button class="btn" data-act="ecadd">Ajouter</button></div><p class="help">Cette liste est copiée dans chaque nouvelle classe de l\'école. Ajouter ou retirer un cours ici ne change pas les classes existantes : chaque classe peut ensuite « Ajouter les nouveaux cours de l\'école ». Exemple : « Éducation physique » a été ajouté après la création de la classe 5LA.</p></div>';
+ h+='<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Reprise des interventions</h2><p class="muted" style="margin:0">École test · année 2026-2027 · classe 5LA · fichier : « Fiche suivi élèves par classe » (exemple fictif de '+XL.length+' lignes).</p>';
+ h+='<label class="chip'+(S.fus?' sel':'')+'" style="align-self:flex-start"><input type="checkbox" data-act="fus"'+(S.fus?' checked':'')+'>Fusionner les lignes identiques</label>';
+ h+='<div class="tw"><table><thead><tr><th>Date</th><th>Élève dans l\'Excel</th><th>Élève dans l\'app</th><th>Type</th><th>Cours ou motif</th><th>Accomp.</th><th>Statut</th></tr></thead><tbody>';
+ rows.forEach(function(x){var r=x.r,sel='';
+  if(x.st==='a_rapprocher'){sel='<select data-act="rapp" data-v="'+x.ix+'" aria-label="Rapprocher '+esc(r.e)+'"><option value="">Choisir…</option>'+ELEVES.map(function(e){return '<option value="'+e.id+'">'+esc(nm(e))+'</option>'}).join('')+'</select>'}
+  else sel=x.elv?esc(nm(el(x.elv))):'—';
+  var lab={prete:'Prête',a_rapprocher:'À rapprocher',a_corriger:'À corriger (date absente)'}[x.st];
+  h+='<tr><td>'+(r.d?fd(r.d):'<span class="err">—</span>')+'</td><td>'+esc(r.e)+'</td><td>'+sel+'</td><td>'+(r.t==='avec'?'Avec':'Pour')+'</td><td>'+esc(r.m)+'</td><td>'+esc(r.a)+'</td><td>'+(x.st==='prete'?'<span class="badge ipt">'+lab+'</span>':'<span class="badge" style="border-color:var(--orange);color:var(--orange)">'+lab+'</span>')+'</td></tr>'});
+ h+='</tbody></table></div>';
+ var ok=rows.filter(function(x){return x.st==='prete'}),nb=rows.filter(function(x){return x.st==='a_rapprocher'}).length,nc=rows.filter(function(x){return x.st==='a_corriger'}).length;
+ var keys={};ok.forEach(function(x){keys[[x.r.d,x.r.t,x.r.m,x.r.a,x.r.x].join('|')]=1});
+ var nInter=S.fus?Object.keys(keys).length:ok.length;
+ h+='<div class="ok" aria-live="polite"><strong>Simulation :</strong> '+XL.length+' lignes lues · '+ok.length+' prêtes · '+nb+' à rapprocher · '+nc+' à corriger. <strong>'+nInter+' interventions seraient créées</strong>'+(S.fus?' (une ligne par élève fusionnée en une intervention à plusieurs élèves).':' (une par ligne).')+' Rien n\'est écrit tant que vous n\'avez pas cliqué sur Importer.</div>';
+ h+='<div class="row"><button class="btn pri" data-act="importer"'+(nb?' disabled':'')+'>Importer ces '+nInter+' interventions</button>'+(nb?'<span class="muted" style="align-self:center">Rapprochez d\'abord les élèves signalés.</span>':'')+'</div></div>';
+ return h;
+}
+
+function checkPrenoms(f){
+ var txt=(f.texte+' '+f.pistes),found=[];
+ ELEVES.forEach(function(e){
+  if(f.eleves.length===1&&f.eleves[0]===e.id)return;
+  if(rxName(e.p).test(txt))found.push(e.p);
+ });
+ return found;
+}
+function valider(){
+ var f=S.form,e={};
+ if(!f.date)e.date='Indiquer la date.';
+ if(!f.type)e.type='Choisir un type.';
+ if(f.type==='avec'&&!f.cours)e.cours='Choisir un cours.';
+ if(f.cours==='Autre'&&!f.coursAutre.trim())e.coursAutre='Nommer le cours.';
+ if(f.type==='avec'&&f.eleves.some(function(id){return (f.pres[id]||'oui')!=='oui'}))e.eleves='Un élève absent ne peut pas être concerné par une intervention avec l\'élève.';
+ if(f.type==='pour'&&!f.motif)e.motif='Choisir un motif.';
+ if(f.motif==='Autres'&&!f.prec.trim())e.prec='Nommer le motif.';
+ if(!f.eleves.length)e.eleves='Cocher au moins un élève.';
+ if(f.debut&&f.fin&&f.fin<=f.debut)e.fin='La fin doit être après le début.';
+ if(!f.texte.trim())e.texte='Rédiger le texte de l\'intervention.';
+ f.err=e;return Object.keys(e).length===0;
+}
+function enregistrer(){
+ var f=S.form;
+ var i={id:S.nextId++,date:f.date,type:f.type,cours:f.cours,coursAutre:f.coursAutre.trim(),motif:f.motif,prec:f.prec,eleves:f.eleves.slice(),pres:{},debut:f.debut,fin:f.fin,acc:f.acc.slice(),texte:f.texte.trim(),pistes:f.pistes.trim(),notes:{}};
+ f.eleves.forEach(function(id){i.pres[id]=f.pres[id]||'oui';if(f.notes[id]&&f.notes[id].trim())i.notes[id]=f.notes[id].trim()});
+ ELEVES.forEach(function(e){var v=f.pres[e.id];if(v&&v!=='oui')i.pres[e.id]=v});
+ S.liste.push(i);S.form=newForm();S.avert=null;S.sel=null;S.tab='liste';
+ toast('Intervention enregistrée pour '+i.eleves.length+' élève(s) (maquette).');
+}
+var tt;function toast(m){S.toast=m;clearTimeout(tt);tt=setTimeout(function(){S.toast='';render()},2600)}
+
+$app.addEventListener('input',function(ev){
+ var t=ev.target;
+ if(t.dataset.in){S.form[t.dataset.in]=t.value}
+ else if(t.dataset.note){S.form.notes[t.dataset.note]=t.value}
+});
+$app.addEventListener('change',function(ev){
+ var t=ev.target,a=t.dataset.act;
+ if(t.dataset.in){S.form[t.dataset.in]=t.value;if(t.dataset.in==='cours')render();return}
+ if(!a)return;
+ if(a==='role'){S.role=t.value;S.denied=false;S.eleveId=null;S.modal=null;S.page=(t.value==='admin'?'suivi':'suivi');render();return}
+ if(a==='ftype'){S.form.type=t.value;S.form.motif='';if(t.value==='avec')S.form.eleves=S.form.eleves.filter(function(id){return (S.form.pres[id]||'oui')==='oui'});render();return}
+ if(a==='fmotif'){S.form.motif=t.value;render();return}
+ if(a==='toggle'){var id=+t.dataset.v,ix=S.form.eleves.indexOf(id);if(ix>=0)S.form.eleves.splice(ix,1);else S.form.eleves.push(id);S.avert=null;render();return}
+ if(a==='acc'){var c=t.dataset.v,j=S.form.acc.indexOf(c);if(j>=0)S.form.acc.splice(j,1);else S.form.acc.push(c);render();return}
+ if(a==='pres'){var pid=+t.dataset.v;S.form.pres[pid]=t.value;if(S.form.type==='avec'&&t.value!=='oui'){var k=S.form.eleves.indexOf(pid);if(k>=0)S.form.eleves.splice(k,1)}render();return}
+ if(a==='fel'){S.filtre.eleve=t.value;render();return}
+ if(a==='ftt'){S.filtre.type=t.value;render();return}
+ if(a==='selrow'){S.sel[t.dataset.v]=t.checked;return}
+ if(a==='relu'){S.relu=t.checked;render();return}
+ if(a==='coche'){S.coches[t.dataset.v]=t.checked;render();return}
+ if(a==='actif'){S.suiviActif=t.checked;render();return}
+ if(a==='fus'){S.fus=t.checked;render();return}
+ if(a==='rapp'){if(t.value)S.xl.map[t.dataset.v]=+t.value;render();return}
+});
+$app.addEventListener('click',function(ev){
+ var b=ev.target.closest('button[data-act]');if(!b)return;
+ var a=b.dataset.act,v=b.dataset.v;
+ if(a==='page'){S.page=v;S.eleveId=null;S.modal=null;S.denied=false;render();return}
+ if(a==='tab'){S.tab=v;S.modal=null;render();return}
+ if(a==='sel'){var f=S.form;f.eleves=v==='tous'?ELEVES.map(function(e){return e.id}):v==='aucun'?[]:ELEVES.filter(function(e){return e.s===v}).map(function(e){return e.id});S.avert=null;render();return}
+ if(a==='save'){if(!valider()){render();var e1=document.querySelector('.err');if(e1)e1.scrollIntoView({block:'center'});return}var f2=checkPrenoms(S.form);if(f2.length){S.avert=f2;render();return}enregistrer();render();return}
+ if(a==='forcer'){enregistrer();render();return}
+ if(a==='corriger'){S.avert=null;render();var ta=document.getElementById('f-texte');if(ta)ta.focus();return}
+ if(a==='reset'){S.form=newForm();S.avert=null;render();return}
+ if(a==='eleve'){S.eleveId=+v;S.sel=null;S.modal=null;render();window.scrollTo(0,0);return}
+ if(a==='retour'){S.eleveId=null;S.tab='eleves';S.modal=null;render();return}
+ if(a==='doc'){S.modal={kind:'doc',id:+v};render();document.getElementById('modal').scrollIntoView({block:'start'});return}
+ if(a==='exp-eleve'){var e=+v;S.relu=false;S.modal={kind:'exp',ctx:e,list:S.liste.filter(function(i){return (i.eleves.indexOf(e)>=0||(i.pres[e]||'oui')!=='oui')&&S.sel[i.id]}).sort(function(x,y){return x.date<y.date?-1:1})};render();document.getElementById('modal').scrollIntoView({block:'start'});return}
+ if(a==='exp-classe'){S.relu=false;S.modal={kind:'exp',list:filtrees().slice().reverse()};render();document.getElementById('modal').scrollIntoView({block:'start'});return}
+ if(a==='close'){S.modal=null;render();return}
+ if(a==='copier'){var txt=S.modal.plain;try{navigator.clipboard.writeText(txt).then(function(){toast('Texte copié (maquette).');render()},function(){toast('Copie refusée : sélectionnez le texte à la main.');render()})}catch(x){toast('Copie refusée : sélectionnez le texte à la main.');render()}return}
+ if(a==='cecole'){S.coursEcole.forEach(function(c){if(S.cours.indexOf(c)<0)S.cours.push(c)});render();return}
+ if(a==='ecadd'){var ne=document.getElementById('nec').value.trim();if(ne&&S.coursEcole.indexOf(ne)<0)S.coursEcole.push(ne);render();return}
+ if(a==='ecdel'){S.coursEcole.splice(+v,1);render();return}
+ if(a==='cadd'){var nc=document.getElementById('nc').value.trim();if(nc&&S.cours.indexOf(nc)<0)S.cours.push(nc);render();return}
+ if(a==='cdel'){S.cours.splice(+v,1);render();return}
+ if(a==='adresse'){S.page='suivi';S.denied=true;render();return}
+ if(a==='importer'){toast('Maquette : rien n\'a été écrit. Dans l\'app, un lot annulable serait créé.');render();return}
+});
+render();
+})();
+</script>

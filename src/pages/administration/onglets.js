@@ -7,4 +7,5 @@ export const ONGLETS_ADMIN = [
   { chemin: 'catalogue', libelle: 'Catalogue', roles: ['admin'] },
   { chemin: 'transmission', libelle: 'Transmission', roles: ['admin'] },
   { chemin: 'messages', libelle: 'Messages', roles: ['admin'] },
+  { chemin: 'idees', libelle: 'Idées', roles: ['admin'] },
 ];
