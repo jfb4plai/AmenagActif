@@ -34,10 +34,10 @@ export default function ReferentsClasse({ classe, ecoleId, onChange }) {
         <span className={choisis.length ? '' : 'text-[color:var(--text3)]'}>{isLoading ? 'Chargement…' : resume}</span>
         <span aria-hidden="true">▾</span>
       </summary>
-      <ul className="absolute z-40 mt-1 w-full max-h-64 overflow-auto bg-white border border-[color:var(--border)] rounded shadow-lg p-1">
-        {error && <li className="p-2 text-sm plai-error">Équipe de l'école illisible : {error.message}</li>}
+      <ul className="absolute z-40 mt-1 w-full bg-white border border-[color:var(--border)] rounded shadow-lg p-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-2">
+        {error && <li className="col-span-full p-2 text-sm plai-error">Équipe de l'école illisible : {error.message}</li>}
         {!isLoading && !error && propositions.length === 0 && (
-          <li className="p-2 text-sm text-[color:var(--text2)]">
+          <li className="col-span-full p-2 text-sm text-[color:var(--text2)]">
             Aucun référent PLAI ni agent accompagnant n'est rattaché à cette école. Rattachez des comptes à l'école (page Administration, ou « Mon école »), puis revenez ici.
           </li>
         )}
