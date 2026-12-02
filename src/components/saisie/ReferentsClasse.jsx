@@ -27,17 +27,6 @@ export default function ReferentsClasse({ classe, ecoleId, onChange }) {
   const basculer = (nom) => enregistrer(choisis.includes(nom) ? choisis.filter((n) => n !== nom) : [...choisis, nom]);
 
   // Équipe illisible ou vide (droits, école sans comptes) : on garde la saisie libre plutôt que de bloquer.
-  if (!isLoading && (error || propositions.length === 0)) {
-    return (
-      <input id="referent-plai-classe" className="plai-input w-full"
-        defaultValue={classe.referent_plai_nom ?? ''} placeholder="Mona, Julie"
-        onBlur={(e) => {
-          const v = e.target.value.trim();
-          if (v !== (classe.referent_plai_nom ?? '')) onChange(v);
-        }} />
-    );
-  }
-
   const resume = choisis.length ? choisis.join(', ') : 'Choisir dans l\'équipe de l\'école…';
   return (
     <details className="relative">
@@ -46,6 +35,12 @@ export default function ReferentsClasse({ classe, ecoleId, onChange }) {
         <span aria-hidden="true">▾</span>
       </summary>
       <ul className="absolute z-40 mt-1 w-full max-h-64 overflow-auto bg-white border border-[color:var(--border)] rounded shadow-lg p-1">
+        {error && <li className="p-2 text-sm plai-error">Équipe de l'école illisible : {error.message}</li>}
+        {!isLoading && !error && propositions.length === 0 && (
+          <li className="p-2 text-sm text-[color:var(--text2)]">
+            Aucun référent PLAI ni agent accompagnant n'est rattaché à cette école. Rattachez des comptes à l'école (page Administration, ou « Mon école »), puis revenez ici.
+          </li>
+        )}
         {[...horsListe, ...propositions].map((nom) => {
           const estHorsListe = horsListe.includes(nom);
           return (
