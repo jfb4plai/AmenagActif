@@ -21,6 +21,7 @@ import { aConfirmerParClasse } from '../domain/reprise.js';
 import { avertissementEleve } from '../domain/changementClasse.js';
 import ChangerClasse from '../components/saisie/ChangerClasse.jsx';
 import RenommerClasse from '../components/saisie/RenommerClasse.jsx';
+import ReferentsClasse from '../components/saisie/ReferentsClasse.jsx';
 
 export default function SaisieEcole() {
   const { role } = useRole();
@@ -149,18 +150,13 @@ export default function SaisieEcole() {
           )}
 
           <div className="plai-card p-3 text-sm space-y-1">
-            <label className="font-medium block" htmlFor="referent-plai-classe">Référent(s) PLAI de la classe</label>
-            <input id="referent-plai-classe" key={classe.id} className="plai-input w-full"
-              defaultValue={classe.referent_plai_nom ?? ''} placeholder="Mona, Julie"
-              onBlur={(e) => {
-                const valeur = e.target.value.trim();
-                if (valeur !== (classe.referent_plai_nom ?? '')) {
-                  mut.majReferentPlaiClasse.mutate({ classeId, referentPlaiNom: valeur });
-                }
-              }} />
+            <label className="font-medium block" htmlFor="referent-plai-classe">Intervenant.e.s PLAI de la classe</label>
+            <ReferentsClasse key={classe.id} classe={classe} ecoleId={ctx.ecoleId}
+              onChange={(valeur) => mut.majReferentPlaiClasse.mutate({ classeId, referentPlaiNom: valeur })} />
             <p className="text-xs text-[color:var(--text3)]">
-              Nom(s) de la ou des personnes à contacter pour l'accompagnement PLAI de cette classe. Plusieurs noms : séparez-les par une virgule (ex. « Mona, Julie »). Modifiable à tout moment si la situation change en cours d'année — c'est ce qui apparaît sur la fiche classe.
+              Cochez la ou les personnes de l'équipe de cette école (référents PLAI et agents accompagnants) à contacter pour l'accompagnement PLAI de cette classe. Plusieurs choix possibles ; l'enregistrement est immédiat. Modifiable à tout moment si la situation change en cours d'année — c'est ce qui apparaît sur la fiche classe.
             </p>
+            {mut.majReferentPlaiClasse.isError && <p className="plai-error text-sm">Enregistrement impossible, réessayez.</p>}
           </div>
 
           <div className="plai-card p-3 text-sm space-y-1">
