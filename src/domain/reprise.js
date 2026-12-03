@@ -10,6 +10,15 @@ export function groupesSource(classes, eleves) {
   }));
 }
 
+/** Liste unique de tous les élèves (prénom puis initiale), chacun avec sa classe d'origine. */
+export function listeParEleve(classes, eleves) {
+  const parId = new Map(classes.map((c) => [c.id, c]));
+  return eleves
+    .filter((e) => parId.has(e.classe_id))
+    .map((e) => ({ eleve: e, classe: parId.get(e.classe_id) }))
+    .sort((a, b) => cmp(a.eleve.prenom, b.eleve.prenom) || cmp(a.eleve.initiale_nom, b.eleve.initiale_nom));
+}
+
 /** Valeur d'un <select> → choix. Valeurs : 'none' | 'transfert' | 'termine' | 'classe:<id>'. */
 export function versChoix(valeur) {
   if (valeur === 'transfert' || valeur === 'termine') return { type: valeur };
