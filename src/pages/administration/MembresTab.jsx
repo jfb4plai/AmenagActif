@@ -122,8 +122,14 @@ export default function MembresTab() {
             </div>
           )}
           {parEcole.filter(({ membres: g }) => !filtreActif || g.length > 0).map(({ ecole, membres: membresEcole }) => (
-            <div key={ecole.id} className="space-y-1">
-              <h3 className="text-sm font-semibold text-[color:var(--text3)]">{ecole.nom}</h3>
+            // Repliée par défaut ; un filtre actif déplie les implantations qui ont un résultat.
+            <details key={ecole.id} className="space-y-1" open={filtreActif ? true : undefined}>
+              <summary className="cursor-pointer plai-card px-3 py-2">
+                <h3 className="inline text-xl font-bold">{ecole.nom}</h3>
+                <span className="ml-2 text-sm text-[color:var(--text3)]">
+                  ({membresEcole.length} {membresEcole.length > 1 ? 'comptes' : 'compte'})
+                </span>
+              </summary>
               {membresEcole.length === 0 ? (
                 <p className="text-sm text-[color:var(--text3)] italic px-1">Aucun membre rattaché.</p>
               ) : (
@@ -131,7 +137,7 @@ export default function MembresTab() {
                   {membresEcole.map((m) => <MembreRow key={m.userId} m={m} ecoles={ecoles} besoinEcole={besoinEcole} mut={mut} />)}
                 </ul>
               )}
-            </div>
+            </details>
           ))}
           {sansEcole.length > 0 && (
             <div className="space-y-1">

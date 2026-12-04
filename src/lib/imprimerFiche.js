@@ -43,6 +43,11 @@ export function imprimerFiche(pied, nomPdf) {
   window.print();
 }
 
+/** Pied d'une fiche élève : implantation · classe · nom de l'élève tel qu'encodé. */
+export function piedFicheEleve(vm) {
+  return { gauche: [vm.ecoleNom, vm.classeNom, vm.eleveComplet].filter(Boolean).join(' · '), dateEdition: dateEdition() };
+}
+
 /** Date du jour au format jj/mm/aaaa. */
 export function dateEdition() {
   return new Date().toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -55,11 +60,11 @@ export function piedFicheClasse(vm) {
 }
 
 /**
- * Nom du PDF d'une fiche classe ou élève : AménagActif-école-AR-AU-classe.
+ * Nom du PDF d'une fiche classe ou élève : AménagActif-école-AR-AU-classe(-élève).
  * Le « / » de « AR/AU » est interdit dans un nom de fichier : remplacé par « - ».
  */
 export function nomPdfFiche(vm) {
-  return nomPdf(vm.ecoleNom, 'AR-AU', vm.classeNom);
+  return nomPdf(vm.ecoleNom, 'AR-AU', vm.classeNom, vm.eleveComplet);
 }
 
 /** AménagActif-… : assemble les parties non vides, sans caractère interdit dans un nom de fichier. */

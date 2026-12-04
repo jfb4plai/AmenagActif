@@ -12,7 +12,7 @@ export default function FicheEleveView({ vm }) {
         {' '}({vm.classeNom})
       </h1>
       <section className="mb-3">
-        <h2 className="font-bold underline">AU applicable(s) à toute la classe :</h2>
+        <h2 className="font-bold underline">Aménagements Universels applicables à toute la classe :</h2>
         <ul className="list-disc pl-6">
           {(vm.pourTous?.length ?? 0) === 0 && <li className="list-none text-gray-500">Aucun aménagement universel retenu pour la classe.</li>}
           {vm.pourTous?.map((x, i) => (
@@ -26,7 +26,7 @@ export default function FicheEleveView({ vm }) {
           <ul className="list-disc pl-6">{d.items.map((a, i) => <li key={i}>{a}</li>)}</ul>
         </section>
       ))}
-      <h2 className="font-bold underline mb-1">Aménagements de {vm.eleveComplet} :</h2>
+      <h2 className="font-bold underline mb-1">Aménagements Raisonnables de {vm.eleveComplet} :</h2>
       {vm.parChapitre.length === 0 && <p className="text-gray-500">Aucun aménagement spécifique enregistré.</p>}
       {vm.parChapitre.map((ch) => (
         <section key={ch.chapitreTitre} className="mb-3">

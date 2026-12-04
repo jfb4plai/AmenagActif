@@ -54,7 +54,7 @@ export default function FicheClasseView({ vm, showStatutEleve = false, lienEleve
         </section>
       )}
 
-      <h2 className="font-bold underline mb-1">AU applicable(s) à toute la classe :</h2>
+      <h2 className="font-bold underline mb-1">Aménagements Universels applicables à toute la classe :</h2>
       <ul className="list-disc pl-6 mb-4">
         {vm.pourTous.length === 0 && <li className="list-none text-gray-500">Aucun aménagement universel retenu pour la classe.</li>}
         {vm.pourTous.map((x, i) => (
@@ -72,7 +72,7 @@ export default function FicheClasseView({ vm, showStatutEleve = false, lienEleve
         </section>
       ))}
 
-      <h2 className="font-bold underline mb-1">AR spécifiques à un élève :</h2>
+      <h2 className="font-bold underline mb-1">Aménagements Raisonnables spécifiques à un élève :</h2>
       <table className="w-full border border-black mb-4 text-sm">
         <tbody>
           {vm.parAmenagement.length === 0 && <tr><td className="border border-black p-2 text-gray-500">Aucun.</td></tr>}
