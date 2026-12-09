@@ -130,7 +130,7 @@ function rxName(w){return new RegExp('(^|[^\\p{L}])('+w+')(?![\\p{L}])','giu')}
 
 function render(){
  var h='';
- h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong><label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
+ h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong> Elle date du 1er décembre : conservation par élève, classes groupées, statistiques par PO et rapprochement des noms libres n\'y sont pas représentés.<label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
  h+=nav();
  if(S.page==='admin'&&S.role==='admin')h+=adminView();
  else if(S.page==='saisie'&&S.role==='admin')h+=saisieView();

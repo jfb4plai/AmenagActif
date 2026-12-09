@@ -8,7 +8,7 @@ const IDEES = [
   {
     id: 'suivi-interventions',
     titre: 'Suivi des interventions',
-    resume: "Remplacer la fiche Excel de suivi des élèves par classe par une saisie dans AménagActif : élèves cochés, présence, document de réunion, export pseudonymisé.",
+    resume: "Remplacer la fiche Excel de suivi des élèves par classe par une saisie dans AménagActif : élèves cochés, présence, historique conservé par élève, document de réunion, export pseudonymisé, statistiques anonymisées par PO. Proposition révisée le 9 décembre 2026.",
     vues: [
       { id: 'proposition', libelle: 'Proposition et logigrammes', auto: true, charger: () => import('../../idees/suivi-interventions/proposition.html?raw') },
       { id: 'maquette', libelle: 'Maquette cliquable', auto: false, charger: () => import('../../idees/suivi-interventions/maquette.html?raw') },
