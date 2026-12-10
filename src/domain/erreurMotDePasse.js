@@ -26,3 +26,10 @@ export function messageErreurMotDePasse(err) {
     versConnexion: true,
   };
 }
+
+/** Message pour un changement de mot de passe depuis « Mon compte » (l'utilisateur est connecté : pas de lien à redemander). */
+export function messageErreurChangementMdp(err) {
+  if (err?.code === 'same_password') return "Le nouveau mot de passe doit différer de l'actuel.";
+  if (err?.code === 'weak_password') return 'Mot de passe trop faible. Choisissez-en un plus long ou moins courant.';
+  return "Changement impossible. Réessayez ; si le problème persiste, déconnectez-vous et utilisez « Mot de passe oublié ? ».";
+}

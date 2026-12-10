@@ -19,6 +19,7 @@ import Reprise from './pages/Reprise.jsx';
 import MonEcole from './pages/MonEcole.jsx';
 import LiensEnseignants from './pages/LiensEnseignants.jsx';
 import NotFound from './pages/NotFound.jsx';
+import MonCompte from './pages/MonCompte.jsx';
 import { EDITEURS, GESTIONNAIRES_LIENS, LIENS_ENSEIGNANTS, LECTEURS } from './domain/droits.js';
 
 function Shell({ children }) {
@@ -50,6 +51,7 @@ export default function App() {
       <Route path="/fiche/:token/groupe/:groupeId" element={<FichePublique />} />
       <Route path="/catalogue-amenagements" element={<CatalogueAmenagements />} />
       <Route path="/" element={<RequireAuth><Shell><Accueil /></Shell></RequireAuth>} />
+      <Route path="/mon-compte" element={<RequireAuth><Shell><MonCompte /></Shell></RequireAuth>} />
       <Route path="/saisie" element={<RequireAuth><Shell><RequireRole roles={EDITEURS}><SaisieEcole /></RequireRole></Shell></RequireAuth>} />
       <Route path="/mon-ecole" element={<RequireAuth><Shell><RequireRole roles={LECTEURS}><MonEcole /></RequireRole></Shell></RequireAuth>} />
       <Route path="/liens" element={<RequireAuth><Shell><RequireRole roles={LIENS_ENSEIGNANTS}><LiensEnseignants /></RequireRole></Shell></RequireAuth>} />

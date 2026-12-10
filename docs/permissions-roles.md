@@ -65,7 +65,7 @@ Il n'y a pas de suppression de compte au sens strict (Supabase Auth) depuis cett
 
 ## Créer un nouveau membre
 
-Formulaire en haut de l'onglet « Membres & accès » : e-mail, nom (celui affiché sur les fiches), rôle, école de départ. Le bouton **Inviter** envoie un e-mail Supabase avec un lien pour définir le mot de passe — la personne n'existe dans `ar_profils_acces` qu'après avoir cliqué ce lien et créé son compte. Le domaine d'envoi étant récent, le mail peut finir en indésirables (Outlook surtout) : prévenir la personne par un autre canal.
+Formulaire en haut de l'onglet « Membres & accès » : e-mail, nom (celui affiché sur les fiches), rôle, et une **case à cocher par implantation** (au moins une pour référent, direction et agent ; facultatif pour un administrateur). La première cochée devient l'école de base du profil ; toutes sont enregistrées dans `ar_profils_acces_ecoles`. Le bouton **Inviter** envoie un e-mail Supabase avec un lien pour définir le mot de passe — la personne n'existe dans `ar_profils_acces` qu'après avoir cliqué ce lien et créé son compte. Le domaine d'envoi étant récent, le mail peut finir en indésirables (Outlook surtout) : prévenir la personne par un autre canal.
 
 ## Sécurité (RLS Supabase)
 
@@ -93,3 +93,11 @@ Incidents corrigés :
 ## Catalogue : codes et transmission aux autres apps (admin)
 
 Chaque aménagement et chaque chapitre du catalogue reçoit un code automatique à la création (déclencheur SQL, migration `20260924e`) ; un code posé ne change plus. Le **titre** d'un chapitre se corrige en Administration, catalogue, lien « Renommer » (admin seulement, politique `ar_ref_write_chap`) : seul `titre` est modifié, jamais le code, l'ordre ni le statut dispositif. Le drapeau `partage_profil` de chaque aménagement décide s'il est inclus dans le profil de classe envoyé aux autres apps (défaut : oui). Il se règle par la case « Ne pas transmettre aux autres apps » dans Administration, ou en revue dans `/administration/transmission` (admin uniquement). Le périmètre ne dépend plus du numéro d'ordre des chapitres. Contrat : `docs/contrat-profil-classe.md`.
+
+## Changer son mot de passe
+
+Menu **Mon compte** (tous les rôles connectés, `/mon-compte`) : ancien mot de passe (vérifié), nouveau (8 caractères minimum), confirmation. Si l'ancien est oublié : se déconnecter, puis « Mot de passe oublié ? » sur la page de connexion.
+
+## Fiches imprimées par implantation
+
+**Fiches → vue école complète** (`/fiches/ecole`) : choisir l'implantation et l'année, puis « Une fiche par élève » et « Imprimer toutes les fiches élèves » (une fiche par page, classes dans l'ordre alphabétique). « Fiches de classe » garde l'impression existante.
