@@ -49,13 +49,21 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'POST') {
-      const { action, email, userId, nom, role, ecoleId, niveaux } = req.body || {};
+      const { action, email, userId, nom, role, ecoleId, ecoleIds, niveaux } = req.body || {};
       const scoped = ROLE_SCOPE.includes(role);
-      const ecolePour = () => (scoped ? ecoleId || null : null);
+      // Écoles à l'invitation : liste cochée (ecoleIds) ; ecoleId seul reste accepté (ancien format).
+      const ecolesDemandees = [...new Set([...(Array.isArray(ecoleIds) ? ecoleIds : []), ...(ecoleId ? [ecoleId] : [])].filter(Boolean))];
+      const ecolePour = () => (scoped ? ecolesDemandees[0] || null : null);
 
       if (action === 'invite') {
         if (!email || !ROLES.includes(role)) { res.status(400).json({ error: 'Email et rôle valides requis.' }); return; }
-        if (scoped && !ecoleId) { res.status(400).json({ error: 'Ce rôle doit être rattaché à une école.' }); return; }
+        if (scoped && ecolesDemandees.length === 0) { res.status(400).json({ error: 'Ce rôle doit être rattaché à au moins une école.' }); return; }
+        if (ecolesDemandees.length > 0) {
+          // Vérifié avant de créer le compte : une école inconnue ne doit pas laisser un compte sans rattachement.
+          const { data: trouvees, error: eEco } = await db.from('ar_ecoles').select('id').in('id', ecolesDemandees);
+          if (eEco) throw eEco;
+          if ((trouvees ?? []).length !== ecolesDemandees.length) { res.status(400).json({ error: 'École inconnue.' }); return; }
+        }
         const { data, error } = await db.auth.admin.generateLink({
           type: 'invite',
           email,
@@ -73,9 +81,10 @@ export default async function handler(req, res) {
           .upsert({ user_id: data.user.id, nom: (nom || '').trim(), role, ecole_id: ecolePour() }, { onConflict: 'user_id' });
         if (e2) throw e2;
 
-        if (ROLE_SCOPE_MULTI.includes(role) && ecoleId) {
-          const { error: e2b } = await db.from('ar_profils_acces_ecoles').insert({ user_id: data.user.id, ecole_id: ecoleId });
-          if (e2b && e2b.code !== '23505') throw e2b;
+        if (ROLE_SCOPE_MULTI.includes(role) && ecolesDemandees.length > 0) {
+          const { error: e2b } = await db.from('ar_profils_acces_ecoles')
+            .upsert(ecolesDemandees.map((id) => ({ user_id: data.user.id, ecole_id: id })), { onConflict: 'user_id,ecole_id', ignoreDuplicates: true });
+          if (e2b) throw e2b;
         }
 
         // Lien intermédiaire de 7 jours, à usage unique : le lien Supabase (24 h max) n'est généré qu'au clic, voir api/activer.js.

@@ -37,6 +37,7 @@ export default function Nav() {
             {role && <> · {LABEL_ROLE[role] ?? role}</>}
           </span>
         )}
+        <NavLink to="/mon-compte" className={lien}>Mon compte</NavLink>
         <button className="plai-btn" onClick={() => supabase.auth.signOut()}>Déconnexion</button>
       </div>
     </header>

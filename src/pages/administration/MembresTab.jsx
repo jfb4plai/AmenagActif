@@ -13,7 +13,7 @@ export default function MembresTab() {
   const { data: ecoles = [] } = useEcoles();
   const mut = useMembresMutations();
   const { inviter } = mut;
-  const [f, setF] = useState({ email: '', nom: '', role: 'referent_plai', ecoleId: '' });
+  const [f, setF] = useState({ email: '', nom: '', role: 'referent_plai', ecoleIds: [] });
   const besoinEcole = (r) => ROLE_SCOPE.includes(r);
 
   const [filtre, setFiltre] = useState({ texte: '', role: '' });
@@ -48,8 +48,8 @@ export default function MembresTab() {
         onSubmit={(e) => {
           e.preventDefault();
           if (!f.email.trim()) return;
-          if (besoinEcole(f.role) && !f.ecoleId) return;
-          inviter.mutate({ email: f.email.trim(), nom: f.nom.trim(), role: f.role, ecoleId: f.ecoleId || null }, { onSuccess: () => setF({ email: '', nom: '', role: 'referent_plai', ecoleId: '' }) });
+          if (besoinEcole(f.role) && f.ecoleIds.length === 0) return;
+          inviter.mutate({ email: f.email.trim(), nom: f.nom.trim(), role: f.role, ecoleIds: f.ecoleIds }, { onSuccess: () => setF({ email: '', nom: '', role: 'referent_plai', ecoleIds: [] }) });
         }}
       >
         <label className="text-sm">Adresse e-mail
@@ -66,14 +66,20 @@ export default function MembresTab() {
             <option value="admin">Administrateur</option>
           </select>
         </label>
-        {besoinEcole(f.role) && (
-          <label className="text-sm">École
-            <select className="plai-input block" value={f.ecoleId} onChange={(e) => setF({ ...f, ecoleId: e.target.value })}>
-              <option value="">— choisir —</option>
-              {ecoles.map((e) => <option key={e.id} value={e.id}>{e.nom}</option>)}
-            </select>
-            <span className="block text-xs text-[color:var(--text3)] font-normal">École de départ — d'autres écoles pourront être ajoutées ensuite ci-dessous.</span>
-          </label>
+        {ROLE_SCOPE_MULTI.includes(f.role) && (
+          <fieldset className="text-sm basis-full">
+            <legend className="font-medium">Implantation(s){besoinEcole(f.role) ? ' — au moins une' : ' — facultatif'}</legend>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">
+              {ecoles.map((e) => (
+                <label key={e.id} className="flex items-center gap-1">
+                  <input type="checkbox" checked={f.ecoleIds.includes(e.id)}
+                    onChange={(ev) => setF({ ...f, ecoleIds: ev.target.checked ? [...f.ecoleIds, e.id] : f.ecoleIds.filter((x) => x !== e.id) })} />
+                  {e.nom}
+                </label>
+              ))}
+            </div>
+            <span className="block text-xs text-[color:var(--text3)] font-normal">Cochez toutes les implantations de la personne (une direction qui chapeaute plusieurs implantations, un référent ou un accompagnant qui en suit plusieurs). Modifiable ensuite dans la liste ci-dessous.</span>
+          </fieldset>
         )}
         <button className="plai-btn" type="submit" disabled={inviter.isPending}>{inviter.isPending ? 'Envoi…' : 'Inviter'}</button>
         <p className="text-xs text-[color:var(--text3)] max-w-xs">
