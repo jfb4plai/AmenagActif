@@ -18,10 +18,11 @@ export default function ChangerClasse({ eleve, cibles, ecoles = [], ecoleId, don
 
   const classes = (cibles?.classes ?? []).filter((c) => c.id !== eleve.classe_id);
   const propres = classes.filter((c) => c.ecole_id === ecoleId);
-  const autres = ecoles
-    .filter((e) => e.id !== ecoleId)
-    .map((e) => ({ ecole: e, classes: classes.filter((c) => c.ecole_id === e.id) }))
-    .filter((g) => g.classes.length > 0);
+  // Implantations d'accueil : le nom vient de la classe (le référent de départ ne lit pas les autres implantations).
+  const autres = [...new Map(classes.filter((c) => c.ecole_id !== ecoleId).map((c) => {
+    const e = ecoles.find((x) => x.id === c.ecole_id);
+    return [c.ecole_id, c.ecole_nom || e?.implantation_nom || e?.nom || 'Autre implantation'];
+  })).entries()].map(([id, nom]) => ({ ecole: { id, nom }, classes: classes.filter((c) => c.ecole_id === id) }));
 
   const { bloquants, perdus } = useMemo(() => {
     if (!cibleId) return { bloquants: [], perdus: [] };
@@ -35,7 +36,11 @@ export default function ChangerClasse({ eleve, cibles, ecoles = [], ecoleId, don
   const changer = async () => {
     const cible = classes.find((c) => c.id === cibleId);
     if (!cible || bloquants.length > 0) return;
-    if (!window.confirm(`Changer ${eleve.prenom} ${eleve.initiale_nom} vers la classe ${libelle(cible)} ?\n\nSes aménagements sont conservés et marqués « à confirmer ». Relisez-les avant d'envoyer un lien enseignant.`)) return;
+    const autreImplantation = cible.ecole_id !== ecoleId;
+    const avertissement = autreImplantation
+      ? `\n\nL'élève quitte votre implantation : vous ne le verrez plus. Le référent de l'implantation d'arrivée (${cible.ecole_nom || 'autre implantation'}) verra sa fiche et relira ses aménagements.`
+      : '';
+    if (!window.confirm(`Changer ${eleve.prenom} ${eleve.initiale_nom} vers la classe ${libelle(cible)} ?${avertissement}\n\nSes aménagements sont conservés et marqués « à confirmer ». Relisez-les avant d'envoyer un lien enseignant.`)) return;
     setEnCours(true);
     setErreur('');
     try {
@@ -69,7 +74,7 @@ export default function ChangerClasse({ eleve, cibles, ecoles = [], ecoleId, don
                 {propres.map((c) => <option key={c.id} value={c.id}>{libelle(c)}</option>)}
               </optgroup>
               {autres.map(({ ecole, classes: cl }) => (
-                <optgroup key={ecole.id} label={ecole.implantation_nom || ecole.nom}>
+                <optgroup key={ecole.id} label={ecole.nom}>
                   {cl.map((c) => <option key={c.id} value={c.id}>{libelle(c)}</option>)}
                 </optgroup>
               ))}

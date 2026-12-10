@@ -101,3 +101,7 @@ Menu **Mon compte** (tous les rôles connectés, `/mon-compte`) : ancien mot de 
 ## Fiches imprimées par implantation
 
 **Fiches → vue école complète** (`/fiches/ecole`) : choisir l'implantation et l'année, puis « Une fiche par élève » et « Imprimer toutes les fiches élèves » (une fiche par page, classes dans l'ordre alphabétique). « Fiches de classe » garde l'impression existante.
+
+## Transfert d'un élève vers une autre implantation (même d'un autre PO)
+
+Initié par le référent PLAI ou la direction de l'implantation de **départ** seule (ou un administrateur) : le droit « structure » n'est exigé que sur l'implantation de départ (migration `20261210c`, `ar_changer_classe_eleve` en `security definer` avec contrôle explicite). Le référent de départ voit, pour choisir la classe d'accueil, uniquement le nom des classes et des implantations (`ar_destinations_transfert`), jamais leurs élèves. L'implantation d'arrivée n'a accès à l'élève qu'après le transfert. L'agent accompagnant ne peut pas transférer.
