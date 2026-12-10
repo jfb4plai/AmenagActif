@@ -90,13 +90,13 @@ a { color: var(--teal); }
 </div>
 <h3>L'ordre à respecter</h3>
 <ol>
-<li><span class="etape">Si l'élève change d'implantation.</span> La classe d'accueil doit exister dans l'implantation d'arrivée (le référent d'arrivée la crée).</li>
+<li><span class="etape">Si l'élève change d'implantation.</span> La classe d'accueil doit exister dans l'implantation d'arrivée (le référent d'arrivée la crée). Le transfert est fait par l'implantation de départ ; l'implantation d'arrivée n'a accès à l'élève qu'après.</li>
 <li><span class="etape">Référent PLAI, direction ou administrateur.</span> Ils changent l'élève de classe dans la Saisie.</li>
 <li><span class="etape">Référent PLAI, direction, agent accompagnant.</span> Ils relisent et confirment les aménagements dans la classe d'arrivée.</li>
 <li><span class="etape">Référent PLAI ou direction.</span> Ils préviennent les deux enseignants (classe de départ et classe d'arrivée).</li>
 </ol>
 <h3>Qui a le droit de faire quoi</h3>
-<div class="tableau-wrap"><table><thead><tr><th>Action</th><th>Administrateur</th><th>Référent PLAI</th><th>Direction</th><th>Agent accompagnant</th><th>Enseignant (lien)</th></tr></thead><tbody><tr><td>Changer un élève de classe dans la même implantation</td><td class="c"><span class="oui">Oui</span></td><td class="c">Oui, la sienne</td><td class="c">Oui, la sienne</td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Changer un élève d'implantation</td><td class="c">Oui, toujours</td><td class="c">Oui, si rattaché aux deux</td><td class="c">Oui, si rattachée aux deux</td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Créer la classe d'accueil</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Relire et confirmer les aménagements dans la classe d'arrivée</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Régénérer ou révoquer un lien enseignant</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Voir l'élève apparaître sur la fiche de la classe d'arrivée</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c"><span class="oui">Oui</span></td></tr></tbody></table></div>
+<div class="tableau-wrap"><table><thead><tr><th>Action</th><th>Administrateur</th><th>Référent PLAI</th><th>Direction</th><th>Agent accompagnant</th><th>Enseignant (lien)</th></tr></thead><tbody><tr><td>Changer un élève de classe dans la même implantation</td><td class="c"><span class="oui">Oui</span></td><td class="c">Oui, la sienne</td><td class="c">Oui, la sienne</td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Changer un élève d'implantation</td><td class="c">Oui, toujours</td><td class="c">Oui, depuis l'implantation de départ</td><td class="c">Oui, depuis l'implantation de départ</td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Créer la classe d'accueil</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Relire et confirmer les aménagements dans la classe d'arrivée</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Régénérer ou révoquer un lien enseignant</td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="oui">Oui</span></td><td class="c"><span class="non">Non</span></td><td class="c"><span class="non">Non</span></td></tr><tr><td>Voir l'élève apparaître sur la fiche de la classe d'arrivée</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c">—</td><td class="c"><span class="oui">Oui</span></td></tr></tbody></table></div>
 <p>Le <strong>référent PLAI et la direction ont exactement les mêmes droits</strong> dans cette procédure : le chapitre qui les concerne est commun.</p>
 </section>
 
@@ -141,15 +141,15 @@ a { color: var(--teal); }
 <li>Relisez aussi le <strong>commentaire de l'élève</strong> : il suit l'élève et décrivait peut-être une situation propre à l'ancienne classe.</li>
 </ol>
 <h3>Cas 2 : l'élève change d'implantation</h3>
-<p><strong>Vous ne pouvez pas le faire seul(e)</strong>, sauf si votre compte est rattaché aux deux implantations. Sinon :</p>
+<p><strong>C'est le référent ou la direction de l'implantation de départ qui fait le transfert, seul(e).</strong> Le référent d'arrivée n'a accès à l'élève qu'après : chacun ne voit que ce qui le concerne.</p>
 <ol>
-<li><strong>Si vous êtes référent ou direction de l'implantation de départ</strong> : écrivez à un administrateur PLAI avec le prénom et l'initiale de l'élève, sa classe de départ et l'implantation d'arrivée. L'administrateur fait le changement.</li>
-<li><strong>Si vous êtes référent ou direction de l'implantation d'arrivée</strong> : créez d'abord la classe d'accueil si elle n'existe pas (Saisie, « + Nouvelle classe »). Puis, quand l'administrateur a fait le changement, ouvrez la classe : l'élève y apparaît avec ses aménagements « à confirmer ». Relisez et confirmez.</li>
+<li><strong>Si vous êtes référent ou direction de l'implantation de départ</strong> : vérifiez d'abord avec l'implantation d'arrivée que la classe d'accueil existe (même année scolaire). Puis, comme dans le cas 1, ouvrez la fiche de l'élève, « Changer de classe en cours d'année », et choisissez la classe d'arrivée dans la liste (regroupée par implantation : vous n'y voyez que le nom des classes, jamais leurs élèves). L'élève disparaît de votre implantation.</li>
+<li><strong>Si vous êtes référent ou direction de l'implantation d'arrivée</strong> : créez d'abord la classe d'accueil si elle n'existe pas (Saisie, « + Nouvelle classe »). Quand l'implantation de départ a fait le transfert, ouvrez la classe : l'élève y apparaît avec ses aménagements « à confirmer ». Relisez et confirmez.</li>
 </ol>
 <div class="rgpd">
 <h3>Données personnelles</h3>
 <p>Dès le changement, l'implantation d'arrivée voit les AR et le commentaire de l'élève. Vérifiez que le commentaire ne contient rien qui ne doive pas être transmis. Règle habituelle : jamais de nom complet ni de diagnostic dans un champ libre.</p>
-<p><strong>Vers une implantation d'un autre PO.</strong> Techniquement, rien ne change : le PO ne sert qu'aux statistiques, jamais aux droits d'accès, et le changement se fait comme ci-dessus (administrateur, ou référent/direction rattaché aux deux implantations). Mais les données de l'élève (AR, commentaire) deviennent alors visibles par une implantation d'un autre pouvoir organisateur. L'application ne demande aucun accord et n'en garde aucune trace : avant de faire le changement, assurez-vous que les parents et les PO concernés sont d'accord, selon ce qui est convenu chez vous. Le texte exact qui encadre ce transfert n'est pas vérifié ici : en cas de doute, demandez à votre PO ou à son délégué à la protection des données.</p>
+<p><strong>Vers une implantation d'un autre PO.</strong> Le transfert se fait de la même façon, depuis l'implantation de départ : le PO ne sert qu'aux statistiques, jamais aux droits d'accès. Mais les données de l'élève (AR, commentaire) deviennent alors visibles par une implantation d'un autre pouvoir organisateur. L'application ne demande aucun accord et n'en garde aucune trace : avant de faire le changement, assurez-vous que les parents et les PO concernés sont d'accord, selon ce qui est convenu chez vous. Le texte exact qui encadre ce transfert n'est pas vérifié ici : en cas de doute, demandez à votre PO ou à son délégué à la protection des données.</p>
 </div>
 <h3>Les dispositifs : refus et rappel</h3>
 <p>Un dispositif est, selon la classe, en mode <strong>AR</strong> (coché élève par élève) ou <strong>AU</strong> (coché une fois pour la classe). Le changement de classe ne convertit jamais rien automatiquement.</p>
@@ -167,7 +167,7 @@ a { color: var(--teal); }
 <div class="interdit">
 <h3>Ce que vous ne pouvez pas faire, et ce qu'il ne faut pas faire</h3>
 <ul>
-<li>Vous ne pouvez pas changer un élève vers une implantation qui n'est pas la vôtre (sauf double rattachement) : c'est voulu.</li>
+<li>Vous ne pouvez pas aller « chercher » un élève dans une autre implantation : c'est l'implantation de départ qui transfère. C'est voulu.</li>
 <li><strong>Ne supprimez pas l'élève pour le recréer</strong> dans l'autre classe : « Supprimer l'élève » ne sert qu'à un élève qui quitte réellement le suivi. La suppression est archivée 30 jours, mais l'élève perd sa fiche active et ses aménagements.</li>
 <li>Ne l'utilisez pas pour changer d'année : la classe d'arrivée doit être de la même année (pour la rentrée, utilisez « Reprise d'année »).</li>
 </ul>
@@ -230,7 +230,7 @@ a { color: var(--teal); }
 <h2>Questions fréquentes</h2>
 <p><strong>Je me suis trompé de classe.</strong> Refaites un changement vers la bonne classe : l'élève garde son historique.</p>
 <p><strong>Le bouton « Changer de classe » reste grisé.</strong> Aucune classe n'est choisie, ou un message rouge signale un blocage lié à un dispositif.</p>
-<p><strong>La classe d'arrivée n'est pas dans la liste.</strong> Elle n'existe pas encore, ou elle est d'une autre année scolaire, ou elle est dans une implantation qui n'est pas la vôtre. Créez-la (référent, direction) ou demandez à un administrateur.</p>
+<p><strong>La classe d'arrivée n'est pas dans la liste.</strong> Elle n'existe pas encore, ou elle est d'une autre année scolaire. Demandez à l'implantation d'arrivée de la créer (référent, direction).</p>
 <p><strong>Un message d'erreur inattendu, un élève qui ne se laisse pas déplacer.</strong> Contactez un administrateur PLAI.</p>
 </section>
 

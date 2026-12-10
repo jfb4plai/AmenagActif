@@ -85,3 +85,20 @@ describe('ChangerClasse', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('administrateur'));
   });
 });
+
+describe('ChangerClasse : destinations d\'une autre implantation que l\'on ne lit pas', () => {
+  it('regroupe par le nom d\'implantation porté par la classe, sans liste d\'écoles', () => {
+    const cibles = {
+      classes: [
+        { id: 'c1', nom: '5A', niveau: '5e', ecole_id: 'eA', ecole_nom: 'Impl A' },
+        { id: 'c9', nom: '6X', niveau: '6e', ecole_id: 'eB', ecole_nom: 'Autre PO — Impl B' },
+      ],
+      modes: [],
+    };
+    render(<ChangerClasse eleve={{ id: 'e1', prenom: 'Lou', initiale_nom: 'D', classe_id: 'c1' }} cibles={cibles} ecoles={[]} ecoleId="eA"
+      donnees={{ chapitres: [], amenagements: [], selectionsAR: [], libres: [] }} onChanger={vi.fn()} />);
+    const groupe = document.querySelector('optgroup[label="Autre PO — Impl B"]');
+    expect(groupe).toBeTruthy();
+    expect(groupe.textContent).toContain('6X');
+  });
+});
