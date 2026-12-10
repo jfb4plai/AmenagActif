@@ -1,10 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase.js';
 import { useAuth } from '../lib/auth.jsx';
-import { useAnnees, useEcoles, useEcolesAdmin } from './useEcoleGrid.js';
+import { useAnnees, useEcoles, useEcolesAdmin, usePos } from './useEcoleGrid.js';
 import { regrouperUsage } from '../domain/usageCatalogue.js';
 
-export { useAnnees, useEcoles, useEcolesAdmin };
+export { useAnnees, useEcoles, useEcolesAdmin, usePos };
 
 /** Année active, ou null. */
 export function useAnneeActive() {
@@ -18,6 +18,7 @@ export function useAdminMutations() {
     qc.invalidateQueries({ queryKey: ['annees'] });
     qc.invalidateQueries({ queryKey: ['ecoles'] });
     qc.invalidateQueries({ queryKey: ['ecoles-admin'] });
+    qc.invalidateQueries({ queryKey: ['pos'] });
   };
 
   const ajouterAnnee = useMutation({
@@ -39,9 +40,10 @@ export function useAdminMutations() {
   });
 
   const ajouterEcole = useMutation({
-    mutationFn: async ({ nom, implantation, implantationNom }) => {
+    mutationFn: async ({ nom, implantation, implantationNom, poId }) => {
       const { error } = await supabase.from('ar_ecoles').insert({
         nom: nom.trim(),
+        po_id: poId,
         implantation: implantation?.trim() || null,
         implantation_nom: implantationNom?.trim() || null,
       });
@@ -51,8 +53,9 @@ export function useAdminMutations() {
   });
 
   const majEcole = useMutation({
-    mutationFn: async ({ id, nom, implantation, implantationNom, actif }) => {
+    mutationFn: async ({ id, nom, implantation, implantationNom, actif, poId }) => {
       const patch = {};
+      if (poId !== undefined) patch.po_id = poId;
       if (nom !== undefined) patch.nom = nom.trim();
       if (implantation !== undefined) patch.implantation = implantation?.trim() || null;
       if (implantationNom !== undefined) patch.implantation_nom = implantationNom?.trim() || null;
@@ -63,7 +66,23 @@ export function useAdminMutations() {
     onSuccess: inval,
   });
 
-  return { ajouterAnnee, activerAnnee, ajouterEcole, majEcole };
+  const ajouterPo = useMutation({
+    mutationFn: async (nom) => {
+      const { error } = await supabase.from('ar_pos').insert({ nom });
+      if (error) throw error;
+    },
+    onSuccess: inval,
+  });
+
+  const renommerPo = useMutation({
+    mutationFn: async ({ id, nom }) => {
+      const { error } = await supabase.from('ar_pos').update({ nom }).eq('id', id);
+      if (error) throw error;
+    },
+    onSuccess: inval,
+  });
+
+  return { ajouterAnnee, activerAnnee, ajouterEcole, majEcole, ajouterPo, renommerPo };
 }
 
 /** Écoles auxquelles LE COMPTE COURANT est personnellement rattaché (table de

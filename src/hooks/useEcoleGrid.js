@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase.js';
+import { trierPos } from '../domain/pos.js';
 
 export function useEcoles() {
   return useQuery({
@@ -17,9 +18,21 @@ export function useEcolesAdmin() {
   return useQuery({
     queryKey: ['ecoles-admin'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('ar_ecoles').select('id, nom, implantation, implantation_nom, actif').order('nom');
+      const { data, error } = await supabase.from('ar_ecoles').select('id, nom, implantation, implantation_nom, actif, po_id').order('nom');
       if (error) throw error;
       return data;
+    },
+  });
+}
+
+/** PO (pouvoirs organisateurs) : lecture pour tout compte connecté, écriture admin (RLS). */
+export function usePos() {
+  return useQuery({
+    queryKey: ['pos'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('ar_pos').select('id, nom');
+      if (error) throw error;
+      return trierPos(data);
     },
   });
 }
