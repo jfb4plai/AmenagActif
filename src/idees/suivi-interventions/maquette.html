@@ -66,6 +66,18 @@ pre.out{white-space:pre-wrap;font-family:var(--sans);background:var(--card);bord
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--teal);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;z-index:20}
 details.blk{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--card)}
 details.blk>summary{cursor:pointer;font-weight:700;min-height:32px}
+.saisie{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
+.saisie aside{order:-1}
+@media (min-width:1100px){.saisie{grid-template-columns:minmax(0,1fr) 340px}.saisie aside{order:0;position:sticky;top:12px}}
+.recent{display:flex;flex-direction:column;gap:8px}
+.recent details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}
+.recent summary{cursor:pointer;min-height:44px;display:flex;flex-direction:column;gap:2px;justify-content:center}
+.recent .ex{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.recent details[open] .ex{display:none}
+.recent .full{padding:6px 0 4px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.tabsim{display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid var(--line);font-size:14px}
+.tabsim span{padding:6px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;color:var(--muted);background:var(--card)}
+.tabsim span.on{color:var(--teal);font-weight:700;border-color:var(--teal)}
 </style>
 <div id="app"></div>
 <script>
@@ -90,7 +102,7 @@ var S={
   {id:6,date:'2026-11-10',type:'avec',cours:'Maths',eleves:[3,5,7],pres:{3:'oui',5:'oui',7:'ext'},debut:'09:00',fin:'09:50',acc:['EF'],texte:"Tables de multiplication avec cartes à retourner : réponses plus rapides avec les cartes.",pistes:'',notes:{7:"Absente : activité extérieure."}}
  ],
  nextId:7, form:null, avert:null, filtre:{eleve:'',type:''}, sel:null, modal:null, relu:false, toast:'',
- xl:null, fus:true
+ xl:null, fus:true, hist:false, hf:{eleve:'',type:'',agent:'',q:'',du:'',au:''}
 };
 function today(){var d=new Date();return d.toISOString().slice(0,10)}
 function newForm(){return {date:today(),type:'',cours:'',coursAutre:'',motif:'',prec:'',eleves:[],pres:{},debut:'',fin:'',acc:['AM'],texte:'',pistes:'',notes:{},err:{}}}
@@ -130,7 +142,7 @@ function rxName(w){return new RegExp('(^|[^\\p{L}])('+w+')(?![\\p{L}])','giu')}
 
 function render(){
  var h='';
- h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong> Elle date du 1er décembre : conservation par élève, classes groupées, statistiques par PO et rapprochement des noms libres n\'y sont pas représentés.<label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
+ h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong> Elle date du 1er décembre : conservation par élève, classes groupées, statistiques par PO et rapprochement des noms libres n\'y sont pas représentés. Ajout du 11 décembre : aperçu des 5 dernières interventions de la classe et page d\'historique complet.<label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
  h+=nav();
  if(S.page==='admin'&&S.role==='admin')h+=adminView();
  else if(S.page==='saisie'&&S.role==='admin')h+=saisieView();
@@ -139,6 +151,49 @@ function render(){
  if(S.modal)h+=modalView();
  if(S.toast)h+='<div class="toast" role="status">'+esc(S.toast)+'</div>';
  $app.innerHTML=h;
+ $app.style.maxWidth=(S.page==='suivi'&&S.tab==='saisir'&&!S.eleveId&&!S.hist&&acces())?'1180px':'';
+}
+function tri(l){return l.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id})}
+function elTxt(i){return i.eleves.length>3?i.eleves.length+' élèves':i.eleves.map(function(x){return nm(el(x))}).join(', ')}
+function recentView(){
+ var l=tri(S.liste).slice(0,5),h='<div class="card recent"><h2>5 dernières interventions de la classe</h2><span class="help">Tous accompagnants confondus. Pour adapter ce que vous allez écrire : lisez, puis écrivez avec vos mots.</span>';
+ if(!l.length)h+='<p class="muted">Aucune intervention saisie pour cette classe.</p>';
+ l.forEach(function(i){
+  h+='<details><summary><span><strong>'+fd(i.date)+'</strong> · '+libType(i)+' · '+esc(libSujet(i))+'</span><span class="muted" style="font-size:14px">'+esc(accTxt(i))+' · '+esc(elTxt(i))+'</span><span class="ex">'+esc(i.texte)+'</span></summary><div class="full"><div>'+esc(i.texte)+'</div>'+(i.pistes?'<div class="muted">Pistes : '+esc(i.pistes)+'</div>':'')+'<div class="muted">Élèves : '+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</div></div></details>'});
+ h+='<button class="btn" data-act="hist">Voir tout l\'historique de la classe</button><span class="help">Dans l\'application, s\'ouvre dans un nouvel onglet : votre formulaire reste intact dans celui-ci.</span></div>';
+ return h;
+}
+function histFiltre(){
+ var f=S.hf,q=f.q.trim().toLowerCase();
+ return tri(S.liste).filter(function(i){
+  if(f.eleve&&i.eleves.indexOf(+f.eleve)<0)return false;
+  if(f.type&&i.type!==f.type)return false;
+  if(f.agent&&i.acc.indexOf(f.agent)<0)return false;
+  if(f.du&&i.date<f.du)return false;
+  if(f.au&&i.date>f.au)return false;
+  if(q){var t=(i.texte+' '+(i.pistes||'')+' '+Object.keys(i.notes).map(function(k){return i.notes[k]}).join(' ')+' '+libSujet(i)).toLowerCase();if(t.indexOf(q)<0)return false}
+  return true});
+}
+function histList(){
+ var l=histFiltre(),h='<div class="sp"><span aria-live="polite"><strong>'+l.length+'</strong> intervention'+(l.length>1?'s':'')+' sur '+S.liste.length+'</span></div>';
+ if(!l.length)return h+'<p class="muted">Aucune intervention ne correspond à ces filtres.</p>';
+ h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Accompagnants</th><th>Intervention</th></tr></thead><tbody>';
+ l.forEach(function(i){h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+'</td><td>'+esc(libSujet(i))+'</td><td>'+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</td><td>'+esc(accTxt(i))+'</td><td>'+esc(i.texte)+(i.pistes?'<br><span class="muted">Pistes : '+esc(i.pistes)+'</span>':'')+'</td></tr>'});
+ return h+'</tbody></table></div>';
+}
+function histView(){
+ var f=S.hf,h='<div class="tabsim" aria-hidden="true"><span>AménagActif — Suivi 5LA</span><span class="on">Historique 5LA</span></div>';
+ h+='<div class="warn"><strong>Simulation d\'un nouvel onglet.</strong> Dans l\'application, cette page s\'ouvre dans un second onglet du navigateur ; le formulaire de saisie reste intact dans le premier. Ici, « Fermer cet onglet » vous y ramène.</div>';
+ h+='<div class="sp"><h1>Historique — '+ESC_CL()+'</h1><button class="btn" data-act="hclose">Fermer cet onglet</button></div>';
+ h+='<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row">';
+ h+='<div class="field" style="flex:0 1 190px"><label for="h-e">Élève</label><select id="h-e" data-hf="eleve"><option value="">Tous</option>'+ELEVES.map(function(e){return '<option value="'+e.id+'"'+(+f.eleve===e.id?' selected':'')+'>'+esc(nm(e))+'</option>'}).join('')+'</select></div>';
+ h+='<div class="field" style="flex:0 1 180px"><label for="h-t">Type</label><select id="h-t" data-hf="type"><option value="">Tous</option><option value="avec"'+(f.type==='avec'?' selected':'')+'>Avec l\'élève</option><option value="pour"'+(f.type==='pour'?' selected':'')+'>Pour l\'élève</option></select></div>';
+ h+='<div class="field" style="flex:0 1 170px"><label for="h-a">Accompagnant</label><select id="h-a" data-hf="agent"><option value="">Tous</option>'+COMPTES.map(function(c){return '<option value="'+c.id+'"'+(f.agent===c.id?' selected':'')+'>'+esc(c.n)+'</option>'}).join('')+'</select></div>';
+ h+='<div class="field" style="flex:0 1 160px"><label for="h-d">Du</label><input type="date" id="h-d" data-hf="du" value="'+esc(f.du)+'"></div>';
+ h+='<div class="field" style="flex:0 1 160px"><label for="h-f">Au</label><input type="date" id="h-f" data-hf="au" value="'+esc(f.au)+'"></div></div>';
+ h+='<div class="field"><label for="h-q">Rechercher dans les textes</label><input type="text" id="h-q" data-hf="q" maxlength="100" placeholder="Ex. : dictée, reformulation, CPMS" value="'+esc(f.q)+'" autocomplete="off"><span class="help">Cherche dans l\'intervention, les pistes, les notes individuelles et le motif. Les filtres se combinent ; rien ne change dans les données.</span></div>';
+ h+='<div id="hlist" style="display:flex;flex-direction:column;gap:12px">'+histList()+'</div></div>';
+ return h;
 }
 function nav(){
  var r=S.role,h='<nav class="bar" aria-label="Menu principal"><span class="brand">AménagActif</span>';
@@ -158,9 +213,10 @@ function suiviView(){
   return '<div class="card"><h2>Suivi des interventions</h2><p>Aucune classe accessible. Un référent PLAI ou l\'administrateur doit vous cocher dans « Accompagnants de la classe ».</p></div>';
  }
  if(S.eleveId)return eleveView(el(S.eleveId));
+ if(S.hist)return histView();
  var h='<div class="sp"><h1>Suivi — '+ESC_CL()+'</h1><span class="muted">École test · année 2026-2027</span></div>';
  h+='<div class="tabs" role="tablist">'+['saisir:Saisir','liste:Liste de la classe','eleves:Élèves'].map(function(t){var p=t.split(':');return '<button role="tab" class="'+(S.tab===p[0]?'on':'')+'" data-act="tab" data-v="'+p[0]+'">'+p[1]+'</button>'}).join('')+'</div>';
- if(S.tab==='saisir')h+=formView();
+ if(S.tab==='saisir')h+='<div class="saisie"><div>'+formView()+'</div><aside aria-label="Dernières interventions de la classe">'+recentView()+'</aside></div>';
  else if(S.tab==='liste')h+=listeView();
  else h+=elevesView();
  return h;
@@ -360,6 +416,7 @@ var tt;function toast(m){S.toast=m;clearTimeout(tt);tt=setTimeout(function(){S.t
 
 $app.addEventListener('input',function(ev){
  var t=ev.target;
+ if(t.dataset.hf){S.hf[t.dataset.hf]=t.value;var hl=document.getElementById('hlist');if(hl)hl.innerHTML=histList();return}
  if(t.dataset.in){S.form[t.dataset.in]=t.value}
  else if(t.dataset.note){S.form.notes[t.dataset.note]=t.value}
 });
@@ -367,7 +424,7 @@ $app.addEventListener('change',function(ev){
  var t=ev.target,a=t.dataset.act;
  if(t.dataset.in){S.form[t.dataset.in]=t.value;if(t.dataset.in==='cours')render();return}
  if(!a)return;
- if(a==='role'){S.role=t.value;S.denied=false;S.eleveId=null;S.modal=null;S.page=(t.value==='admin'?'suivi':'suivi');render();return}
+ if(a==='role'){S.role=t.value;S.hist=false;S.denied=false;S.eleveId=null;S.modal=null;S.page=(t.value==='admin'?'suivi':'suivi');render();return}
  if(a==='ftype'){S.form.type=t.value;S.form.motif='';if(t.value==='avec')S.form.eleves=S.form.eleves.filter(function(id){return (S.form.pres[id]||'oui')==='oui'});render();return}
  if(a==='fmotif'){S.form.motif=t.value;render();return}
  if(a==='toggle'){var id=+t.dataset.v,ix=S.form.eleves.indexOf(id);if(ix>=0)S.form.eleves.splice(ix,1);else S.form.eleves.push(id);S.avert=null;render();return}
@@ -385,7 +442,9 @@ $app.addEventListener('change',function(ev){
 $app.addEventListener('click',function(ev){
  var b=ev.target.closest('button[data-act]');if(!b)return;
  var a=b.dataset.act,v=b.dataset.v;
- if(a==='page'){S.page=v;S.eleveId=null;S.modal=null;S.denied=false;render();return}
+ if(a==='hist'){S.hist=true;S.hf={eleve:'',type:'',agent:'',q:'',du:'',au:''};render();window.scrollTo(0,0);return}
+ if(a==='hclose'){S.hist=false;render();return}
+ if(a==='page'){S.page=v;S.hist=false;S.eleveId=null;S.modal=null;S.denied=false;render();return}
  if(a==='tab'){S.tab=v;S.modal=null;render();return}
  if(a==='sel'){var f=S.form;f.eleves=v==='tous'?ELEVES.map(function(e){return e.id}):v==='aucun'?[]:ELEVES.filter(function(e){return e.s===v}).map(function(e){return e.id});S.avert=null;render();return}
  if(a==='save'){if(!valider()){render();var e1=document.querySelector('.err');if(e1)e1.scrollIntoView({block:'center'});return}var f2=checkPrenoms(S.form);if(f2.length){S.avert=f2;render();return}enregistrer();render();return}
