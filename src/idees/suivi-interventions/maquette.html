@@ -75,6 +75,14 @@ details.blk>summary{cursor:pointer;font-weight:700;min-height:32px}
 .recent .ex{color:var(--muted);font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .recent details[open] .ex{display:none}
 .recent .full{padding:6px 0 4px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+:root{--e1:#1d7a4f;--e2:#b3261e;--e3:#c2570c;--e4:#1f5fa8;--e5:#7a3fa0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--e1:#5dcaa5;--e2:#f09595;--e3:#f0a35e;--e4:#7fb2ec;--e5:#c8a0e8}}
+:root[data-theme="dark"]{--e1:#5dcaa5;--e2:#f09595;--e3:#f0a35e;--e4:#7fb2ec;--e5:#c8a0e8}
+.eti{display:inline-flex;gap:6px;align-items:center;border:2px solid var(--ec);border-radius:999px;padding:1px 10px;font-size:14px;background:var(--card);color:var(--fg);white-space:nowrap}
+.eti i{font-style:normal;color:var(--ec);font-weight:700}
+.etis{display:flex;flex-wrap:wrap;gap:6px}
+.chip.eti-c{border:2px solid var(--ec)}
+.chip.eti-c.sel{background:var(--teal-bg)}
 .tabsim{display:flex;gap:4px;align-items:flex-end;border-bottom:1px solid var(--line);font-size:14px}
 .tabsim span{padding:6px 14px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;color:var(--muted);background:var(--card)}
 .tabsim span.on{color:var(--teal);font-weight:700;border-color:var(--teal)}
@@ -86,6 +94,12 @@ var ECOLE='École test', CLASSE='5LA';
 var ELEVES=[
  {id:1,p:'Zoé',i:'T.',s:'IPT'},{id:2,p:'Hugo',i:'B.',s:'IPT'},{id:3,p:'Inès',i:'M.',s:'PAR'},{id:4,p:'Noah',i:'D.',s:'IPT'},
  {id:5,p:'Lina',i:'V.',s:'PAR'},{id:6,p:'Tom',i:'R.',s:'IPT'},{id:7,p:'Maya',i:'K.',s:'PAR'},{id:8,p:'Adam',i:'L.',s:'IPT'}];
+var ETIQ=[
+ {id:1,n:'Ça fonctionne',f:'●',d:"Une aide ou un aménagement qui a bien marché."},
+ {id:2,n:'Point de vigilance',f:'▲',d:"Une difficulté ou un risque à garder en tête."},
+ {id:3,n:'À reprendre',f:'■',d:"À retravailler ou à vérifier lors d'une prochaine intervention."},
+ {id:4,n:'À transmettre',f:'◆',d:"Information à communiquer aux titulaires ou à l'équipe."},
+ {id:5,n:'Piste à explorer',f:'★',d:"Idée à tester, pas encore essayée."}];
 var COMPTES=[{id:'AM',n:'A.M.',r:'Agent accompagnant'},{id:'CD',n:'C.D.',r:'Agent accompagnant'},{id:'EF',n:'E.F.',r:'Référent PLAI'}];
 var COURS_DEF=['Remédiation','Français','Maths','Sciences','Géographie','Coiffure','Atelier pâtisserie','Histoire'];
 var COURS_ECOLE_DEF=COURS_DEF.concat(['Éducation physique']);
@@ -94,18 +108,18 @@ var PRES={oui:'Présent',non:'Absent',ext:'Activité extérieure'};
 var S={
  role:'agent', cours:COURS_DEF.slice(), coursEcole:COURS_ECOLE_DEF.slice(), page:'suivi', tab:'saisir', eleveId:null, suiviActif:true, coches:{AM:true,CD:true,EF:true},
  liste:[
-  {id:1,date:'2026-10-06',type:'pour',motif:'Table ronde',prec:'',eleves:[1,3,4,6],pres:{},debut:'',fin:'',acc:['AM','CD'],texte:"Table ronde avec les parents et le CPMS : plan d'aide validé pour le trimestre. Contact CPMS joignable au 04 123 45 67 pour la suite.",pistes:'Revoir le plan en décembre.',notes:{1:"A pris la parole spontanément.",3:"Les parents souhaitent un point en janvier."}},
-  {id:2,date:'2026-10-08',type:'avec',cours:'Remédiation',eleves:[1,2,4],pres:{4:'non',5:'non'},debut:'10:15',fin:'11:05',acc:['AM'],texte:"Lecture à haute voix de l'énoncé, puis reformulation par l'élève : efficace sur les deux problèmes.",pistes:"Garder la reformulation orale avant chaque évaluation.",notes:{}},
-  {id:3,date:'2026-10-13',type:'avec',cours:'Français',eleves:[2],pres:{2:'oui'},debut:'14:00',fin:'14:50',acc:['CD'],texte:"Dictée préparée avec la grille de mots à surligner ; surligneur proposé.",pistes:'',notes:{2:"A choisi lui-même le surligneur jaune."}},
-  {id:4,date:'2026-10-20',type:'pour',motif:'Conseil de classe',prec:'',eleves:[1,2,4,6,8],pres:{6:'non'},debut:'',fin:'',acc:['AM','EF'],texte:"Conseil de classe de la première période : les aménagements restent d'application à l'oral comme à l'écrit.",pistes:'Rappeler les AR aux titulaires.',notes:{}},
-  {id:5,date:'2026-11-03',type:'pour',motif:'Contact parents',prec:'',eleves:[3],pres:{},debut:'',fin:'',acc:['AM'],texte:"Appel aux parents : retour sur la fatigue en fin de journée. École test, 5LA.",pistes:'',notes:{}},
-  {id:6,date:'2026-11-10',type:'avec',cours:'Maths',eleves:[3,5,7],pres:{3:'oui',5:'oui',7:'ext'},debut:'09:00',fin:'09:50',acc:['EF'],texte:"Tables de multiplication avec cartes à retourner : réponses plus rapides avec les cartes.",pistes:'',notes:{7:"Absente : activité extérieure."}}
+  {id:1,eti:[4],date:'2026-10-06',type:'pour',motif:'Table ronde',prec:'',eleves:[1,3,4,6],pres:{},debut:'',fin:'',acc:['AM','CD'],texte:"Table ronde avec les parents et le CPMS : plan d'aide validé pour le trimestre. Contact CPMS joignable au 04 123 45 67 pour la suite.",pistes:'Revoir le plan en décembre.',notes:{1:"A pris la parole spontanément.",3:"Les parents souhaitent un point en janvier."}},
+  {id:2,eti:[1],date:'2026-10-08',type:'avec',cours:'Remédiation',eleves:[1,2,4],pres:{4:'non',5:'non'},debut:'10:15',fin:'11:05',acc:['AM'],texte:"Lecture à haute voix de l'énoncé, puis reformulation par l'élève : efficace sur les deux problèmes.",pistes:"Garder la reformulation orale avant chaque évaluation.",notes:{}},
+  {id:3,eti:[1,5],date:'2026-10-13',type:'avec',cours:'Français',eleves:[2],pres:{2:'oui'},debut:'14:00',fin:'14:50',acc:['CD'],texte:"Dictée préparée avec la grille de mots à surligner ; surligneur proposé.",pistes:'',notes:{2:"A choisi lui-même le surligneur jaune."}},
+  {id:4,eti:[3],date:'2026-10-20',type:'pour',motif:'Conseil de classe',prec:'',eleves:[1,2,4,6,8],pres:{6:'non'},debut:'',fin:'',acc:['AM','EF'],texte:"Conseil de classe de la première période : les aménagements restent d'application à l'oral comme à l'écrit.",pistes:'Rappeler les AR aux titulaires.',notes:{}},
+  {id:5,eti:[2],date:'2026-11-03',type:'pour',motif:'Contact parents',prec:'',eleves:[3],pres:{},debut:'',fin:'',acc:['AM'],texte:"Appel aux parents : retour sur la fatigue en fin de journée. École test, 5LA.",pistes:'',notes:{}},
+  {id:6,eti:[1],date:'2026-11-10',type:'avec',cours:'Maths',eleves:[3,5,7],pres:{3:'oui',5:'oui',7:'ext'},debut:'09:00',fin:'09:50',acc:['EF'],texte:"Tables de multiplication avec cartes à retourner : réponses plus rapides avec les cartes.",pistes:'',notes:{7:"Absente : activité extérieure."}}
  ],
  nextId:7, form:null, avert:null, filtre:{eleve:'',type:''}, sel:null, modal:null, relu:false, toast:'',
- xl:null, fus:true, hist:false, hf:{eleve:'',type:'',agent:'',q:'',du:'',au:''}
+ xl:null, fus:true, hist:false, hf:{eleve:'',type:'',agent:'',q:'',du:'',au:'',eti:[],mode:'ou'}
 };
 function today(){var d=new Date();return d.toISOString().slice(0,10)}
-function newForm(){return {date:today(),type:'',cours:'',coursAutre:'',motif:'',prec:'',eleves:[],pres:{},debut:'',fin:'',acc:['AM'],texte:'',pistes:'',notes:{},err:{}}}
+function newForm(){return {eti:[],date:today(),type:'',cours:'',coursAutre:'',motif:'',prec:'',eleves:[],pres:{},debut:'',fin:'',acc:['AM'],texte:'',pistes:'',notes:{},err:{}}}
 S.form=newForm();
 var XL=[
  {d:'2026-10-06',e:'Zoé T.',t:'pour',m:'Table ronde',a:'AM, CD',x:'Table ronde avec les parents et le CPMS : plan d\'aide validé.'},
@@ -142,7 +156,7 @@ function rxName(w){return new RegExp('(^|[^\\p{L}])('+w+')(?![\\p{L}])','giu')}
 
 function render(){
  var h='';
- h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong> Elle date du 1er décembre : conservation par élève, classes groupées, statistiques par PO et rapprochement des noms libres n\'y sont pas représentés. Ajout du 11 décembre : aperçu des 5 dernières interventions de la classe et page d\'historique complet.<label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
+ h+='<div class="demo"><strong>Maquette : données fictives, rien n\'est enregistré. Ce n\'est pas l\'application.</strong> Elle date du 1er décembre : conservation par élève, classes groupées, statistiques par PO et rapprochement des noms libres n\'y sont pas représentés. Ajout du 11 décembre : aperçu des 5 dernières interventions de la classe et page d\'historique complet. Ajout du 11 décembre (suite) : étiquettes, avec une palette et des sens fictifs à définir par le Pôle.<label>Voir comme <select id="role" data-act="role"><option value="agent"'+(S.role==='agent'?' selected':'')+'>Agent accompagnant (A.M.)</option><option value="admin"'+(S.role==='admin'?' selected':'')+'>Administrateur</option><option value="direction"'+(S.role==='direction'?' selected':'')+'>Direction</option></select></label></div>';
  h+=nav();
  if(S.page==='admin'&&S.role==='admin')h+=adminView();
  else if(S.page==='saisie'&&S.role==='admin')h+=saisieView();
@@ -153,13 +167,15 @@ function render(){
  $app.innerHTML=h;
  $app.style.maxWidth=(S.page==='suivi'&&S.tab==='saisir'&&!S.eleveId&&!S.hist&&acces())?'1180px':'';
 }
+function pill(id){var e=ETIQ.filter(function(x){return x.id===id})[0];return '<span class="eti" style="--ec:var(--e'+id+')"><i aria-hidden="true">'+e.f+'</i>'+esc(e.n)+'</span>'}
+function pills(l){return (l&&l.length)?'<span class="etis">'+l.map(pill).join('')+'</span>':''}
 function tri(l){return l.slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:b.id-a.id})}
 function elTxt(i){return i.eleves.length>3?i.eleves.length+' élèves':i.eleves.map(function(x){return nm(el(x))}).join(', ')}
 function recentView(){
  var l=tri(S.liste).slice(0,5),h='<div class="card recent"><h2>5 dernières interventions de la classe</h2><span class="help">Tous accompagnants confondus. Pour adapter ce que vous allez écrire : lisez, puis écrivez avec vos mots.</span>';
  if(!l.length)h+='<p class="muted">Aucune intervention saisie pour cette classe.</p>';
  l.forEach(function(i){
-  h+='<details><summary><span><strong>'+fd(i.date)+'</strong> · '+libType(i)+' · '+esc(libSujet(i))+'</span><span class="muted" style="font-size:14px">'+esc(accTxt(i))+' · '+esc(elTxt(i))+'</span><span class="ex">'+esc(i.texte)+'</span></summary><div class="full"><div>'+esc(i.texte)+'</div>'+(i.pistes?'<div class="muted">Pistes : '+esc(i.pistes)+'</div>':'')+'<div class="muted">Élèves : '+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</div></div></details>'});
+  h+='<details><summary><span><strong>'+fd(i.date)+'</strong> · '+libType(i)+' · '+esc(libSujet(i))+'</span><span class="muted" style="font-size:14px">'+esc(accTxt(i))+' · '+esc(elTxt(i))+'</span>'+(i.eti&&i.eti.length?pills(i.eti):'')+'<span class="ex">'+esc(i.texte)+'</span></summary><div class="full"><div>'+esc(i.texte)+'</div>'+(i.pistes?'<div class="muted">Pistes : '+esc(i.pistes)+'</div>':'')+'<div class="muted">Élèves : '+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</div></div></details>'});
  h+='<button class="btn" data-act="hist">Voir tout l\'historique de la classe</button><span class="help">Dans l\'application, s\'ouvre dans un nouvel onglet : votre formulaire reste intact dans celui-ci.</span></div>';
  return h;
 }
@@ -171,14 +187,17 @@ function histFiltre(){
   if(f.agent&&i.acc.indexOf(f.agent)<0)return false;
   if(f.du&&i.date<f.du)return false;
   if(f.au&&i.date>f.au)return false;
+  var et=i.eti||[];
+  if(f.mode==='sans'){if(et.length)return false}
+  else if(f.eti.length){if(f.mode==='et'){if(!f.eti.every(function(x){return et.indexOf(x)>=0}))return false}else if(!f.eti.some(function(x){return et.indexOf(x)>=0}))return false}
   if(q){var t=(i.texte+' '+(i.pistes||'')+' '+Object.keys(i.notes).map(function(k){return i.notes[k]}).join(' ')+' '+libSujet(i)).toLowerCase();if(t.indexOf(q)<0)return false}
   return true});
 }
 function histList(){
  var l=histFiltre(),h='<div class="sp"><span aria-live="polite"><strong>'+l.length+'</strong> intervention'+(l.length>1?'s':'')+' sur '+S.liste.length+'</span></div>';
  if(!l.length)return h+'<p class="muted">Aucune intervention ne correspond à ces filtres.</p>';
- h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Accompagnants</th><th>Intervention</th></tr></thead><tbody>';
- l.forEach(function(i){h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+'</td><td>'+esc(libSujet(i))+'</td><td>'+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</td><td>'+esc(accTxt(i))+'</td><td>'+esc(i.texte)+(i.pistes?'<br><span class="muted">Pistes : '+esc(i.pistes)+'</span>':'')+'</td></tr>'});
+ h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Accompagnants</th><th>Étiquettes</th><th>Intervention</th></tr></thead><tbody>';
+ l.forEach(function(i){h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+'</td><td>'+esc(libSujet(i))+'</td><td>'+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'</td><td>'+esc(accTxt(i))+'</td><td>'+pills(i.eti)+'</td><td>'+esc(i.texte)+(i.pistes?'<br><span class="muted">Pistes : '+esc(i.pistes)+'</span>':'')+'</td></tr>'});
  return h+'</tbody></table></div>';
 }
 function histView(){
@@ -191,6 +210,7 @@ function histView(){
  h+='<div class="field" style="flex:0 1 170px"><label for="h-a">Accompagnant</label><select id="h-a" data-hf="agent"><option value="">Tous</option>'+COMPTES.map(function(c){return '<option value="'+c.id+'"'+(f.agent===c.id?' selected':'')+'>'+esc(c.n)+'</option>'}).join('')+'</select></div>';
  h+='<div class="field" style="flex:0 1 160px"><label for="h-d">Du</label><input type="date" id="h-d" data-hf="du" value="'+esc(f.du)+'"></div>';
  h+='<div class="field" style="flex:0 1 160px"><label for="h-f">Au</label><input type="date" id="h-f" data-hf="au" value="'+esc(f.au)+'"></div></div>';
+ h+='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><legend class="lbl">Étiquettes</legend><div class="row" style="align-items:center"><div class="chips">'+ETIQ.map(function(e){var on=f.eti.indexOf(e.id)>=0;return '<label class="chip eti-c'+(on?' sel':'')+'" style="--ec:var(--e'+e.id+')"><input type="checkbox" data-hfeti="'+e.id+'"'+(on?' checked':'')+(f.mode==='sans'?' disabled':'')+'><i aria-hidden="true" style="font-style:normal;color:var(--ec);font-weight:700">'+e.f+'</i>'+esc(e.n)+'</label>'}).join('')+'</div><div class="field" style="flex:0 1 230px"><label for="h-m">Afficher les interventions</label><select id="h-m" data-hf="mode"><option value="ou"'+(f.mode==='ou'?' selected':'')+'>avec au moins une des étiquettes cochées</option><option value="et"'+(f.mode==='et'?' selected':'')+'>avec toutes les étiquettes cochées</option><option value="sans"'+(f.mode==='sans'?' selected':'')+'>sans aucune étiquette</option></select></div></div><span class="help">Exemple : cocher « Ça fonctionne » et « Point de vigilance » avec « au moins une » montre toutes les interventions qui portent l\'une ou l\'autre. Sans case cochée, toutes les interventions sont affichées.</span></fieldset>';
  h+='<div class="field"><label for="h-q">Rechercher dans les textes</label><input type="text" id="h-q" data-hf="q" maxlength="100" placeholder="Ex. : dictée, reformulation, CPMS" value="'+esc(f.q)+'" autocomplete="off"><span class="help">Cherche dans l\'intervention, les pistes, les notes individuelles et le motif. Les filtres se combinent ; rien ne change dans les données.</span></div>';
  h+='<div id="hlist" style="display:flex;flex-direction:column;gap:12px">'+histList()+'</div></div>';
  return h;
@@ -241,6 +261,7 @@ function formView(){
  var ph=f.type==='avec'?'Ex. : lecture à haute voix de l\'énoncé, puis reformulation par l\'élève : efficace sur deux problèmes.':'Ex. : table ronde avec les parents et le CPMS : plan d\'aide validé pour le deuxième trimestre.';
  h+='<div class="field"><label for="f-texte">'+tl+'</label><textarea id="f-texte" data-in="texte" maxlength="2000" placeholder="'+esc(ph)+'">'+esc(f.texte)+'</textarea><span class="help">Texte commun à tous les élèves cochés : restez général, ne citez aucun élève. Il apparaît tel quel dans le document de chacun d\'eux.</span>'+er('texte')+'</div>';
  h+='<div class="field"><label for="f-pistes">Pistes pour la suite (facultatif)</label><textarea id="f-pistes" data-in="pistes" maxlength="1000" placeholder="Ex. : reprendre la consigne orale avant chaque évaluation">'+esc(f.pistes)+'</textarea><span class="help">Pistes, points d\'attention, contexte de la classe. Texte commun aussi.</span></div>';
+ h+='<fieldset style="border:1px solid var(--line);border-radius:10px;padding:10px 14px"><legend class="lbl">Étiquettes (facultatif)</legend><div class="chips">'+ETIQ.map(function(e){var on=f.eti.indexOf(e.id)>=0;return '<label class="chip eti-c'+(on?' sel':'')+'" style="--ec:var(--e'+e.id+')"><input type="checkbox" data-act="eti" data-v="'+e.id+'"'+(on?' checked':'')+'><i aria-hidden="true" style="font-style:normal;color:var(--ec);font-weight:700">'+e.f+'</i>'+esc(e.n)+'</label>'}).join('')+'</div><span class="help">'+ETIQ.map(function(e){return e.f+' <strong>'+esc(e.n)+'</strong> : '+esc(e.d)}).join('<br>')+'<br><br>Les étiquettes servent à retrouver et trier les interventions : le sens est le même pour tous les accompagnants et fixé par le Pôle. Elles sont copiées sur chaque élève de la saisie.</span></fieldset>';
  if(f.eleves.length){h+='<details class="blk"><summary>Note individuelle par élève (facultatif)</summary><div class="cols" style="margin-top:10px">'+f.eleves.map(function(id){return '<div class="field"><label for="n'+id+'">'+esc(nm(el(id)))+'</label><textarea id="n'+id+'" data-note="'+id+'" maxlength="500" placeholder="Ex. : a demandé lui-même à utiliser la règle" style="min-height:64px">'+esc(f.notes[id]||'')+'</textarea></div>'}).join('')+'</div><span class="help">Visible seulement dans le document de CET élève. Jamais dans celui d\'un autre.</span></details>'}
  if(S.avert)h+='<div class="warn" role="alert"><strong>Contrôle des prénoms.</strong> Le texte semble citer '+S.avert.map(esc).join(', ')+'. Ce texte apparaît dans le document de chaque élève coché.<div class="row" style="margin-top:10px"><button class="btn" data-act="corriger">Corriger</button><button class="btn" data-act="forcer">Enregistrer quand même</button></div></div>';
  h+='<div class="row"><button class="btn pri" data-act="save">Enregistrer</button><button class="btn" data-act="reset">Vider le formulaire</button></div></div>';
@@ -251,10 +272,10 @@ function filtrees(){return S.liste.filter(function(i){return (!S.filtre.eleve||i
 function listeView(){
  var l=filtrees(),h='<div class="card" style="display:flex;flex-direction:column;gap:12px"><div class="row"><div class="field" style="flex:0 1 220px"><label for="fl-e">Élève</label><select id="fl-e" data-act="fel"><option value="">Tous</option>'+ELEVES.map(function(e){return '<option value="'+e.id+'"'+(+S.filtre.eleve===e.id?' selected':'')+'>'+esc(nm(e))+'</option>'}).join('')+'</select></div><div class="field" style="flex:0 1 200px"><label for="fl-t">Type</label><select id="fl-t" data-act="ftt"><option value="">Tous</option><option value="avec"'+(S.filtre.type==='avec'?' selected':'')+'>Avec l\'élève</option><option value="pour"'+(S.filtre.type==='pour'?' selected':'')+'>Pour l\'élève</option></select></div></div>';
  h+='<div class="sp"><span aria-live="polite"><strong>'+l.length+'</strong> interventions</span><button class="btn" data-act="exp-classe">Export pseudonymisé de cette sélection</button></div>';
- h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Présence</th><th>Accompagnants</th><th>Intervention</th></tr></thead><tbody>';
+ h+='<div class="tw"><table><thead><tr><th>Date</th><th>Type</th><th>Cours ou motif</th><th>Élèves</th><th>Présence</th><th>Accompagnants</th><th>Étiquettes</th><th>Intervention</th></tr></thead><tbody>';
  l.forEach(function(i){var els=i.eleves.length>3?'<span title="'+esc(i.eleves.map(function(x){return nm(el(x))}).join(', '))+'">'+i.eleves.length+' élèves</span>':esc(i.eleves.map(function(x){return nm(el(x))}).join(', '));
   var hh=(i.debut&&i.fin)?'<br><span class="muted">'+i.debut+'–'+i.fin+'</span>':'';
-  h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+hh+'</td><td>'+esc(libSujet(i))+'</td><td>'+els+'</td><td>'+esc(presTxt(i))+'</td><td>'+esc(accTxt(i))+'</td><td>'+esc(i.texte.length>90?i.texte.slice(0,90)+'…':i.texte)+'</td></tr>'});
+  h+='<tr><td>'+fd(i.date)+'</td><td>'+libType(i)+hh+'</td><td>'+esc(libSujet(i))+'</td><td>'+els+'</td><td>'+esc(presTxt(i))+'</td><td>'+esc(accTxt(i))+'</td><td>'+pills(i.eti)+'</td><td>'+esc(i.texte.length>90?i.texte.slice(0,90)+'…':i.texte)+'</td></tr>'});
  h+='</tbody></table></div><span class="help">Dans l\'application, un clic sur une ligne rouvre le formulaire pour la modifier ; tout accompagnant coché peut corriger une entrée d\'un autre.</span></div>';
  return h;
 }
@@ -365,6 +386,7 @@ function xlRows(){
 function adminView(){
  var rows=xlRows(),h='<h1>Administration</h1><div class="card"><h2>Écoles</h2><label class="chip'+(S.suiviActif?' sel':'')+'"><input type="checkbox" data-act="actif"'+(S.suiviActif?' checked':'')+'>Suivi des interventions — École test</label><p class="help">Décoché : le lien « Suivi » disparaît pour tous les comptes de l\'école, et aucune page ni appel serveur ne répond.</p></div>';
  h+='<div class="card"><h2>Liste de cours de l\'école (liste de départ)</h2><div class="chips">'+S.coursEcole.map(function(c,ix){return '<span class="chip">'+esc(c)+' <button class="btn sm" data-act="ecdel" data-v="'+ix+'" aria-label="Retirer '+esc(c)+' de la liste de l\'école">Retirer</button></span>'}).join('')+'</div><div class="row" style="margin-top:10px;align-items:end"><div class="field" style="flex:0 1 280px"><label for="nec">Ajouter un cours à la liste de l\'école</label><input type="text" id="nec" maxlength="60" placeholder="Ex. : Éducation physique"></div><button class="btn" data-act="ecadd">Ajouter</button></div><p class="help">Cette liste est copiée dans chaque nouvelle classe de l\'école. Ajouter ou retirer un cours ici ne change pas les classes existantes : chaque classe peut ensuite « Ajouter les nouveaux cours de l\'école ». Exemple : « Éducation physique » a été ajouté après la création de la classe 5LA.</p></div>';
+ h+='<div class="card"><h2>Étiquettes (catalogue commun)</h2><div class="tw"><table><thead><tr><th>Étiquette</th><th>Sens</th></tr></thead><tbody>'+ETIQ.map(function(e){return '<tr><td>'+pill(e.id)+'</td><td>'+esc(e.d)+'</td></tr>'}).join('')+'</tbody></table></div><p class="help">Palette et sens fictifs : à définir par le Pôle. Identiques pour tous les agents et toutes les écoles ; modifiables par les administrateurs du Pôle seuls, archivées et jamais supprimées tant qu\'une intervention les porte ; chaque modification est journalisée.</p></div>';
  h+='<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2>Reprise des interventions</h2><p class="muted" style="margin:0">École test · année 2026-2027 · classe 5LA · fichier : « Fiche suivi élèves par classe » (exemple fictif de '+XL.length+' lignes).</p>';
  h+='<label class="chip'+(S.fus?' sel':'')+'" style="align-self:flex-start"><input type="checkbox" data-act="fus"'+(S.fus?' checked':'')+'>Fusionner les lignes identiques</label>';
  h+='<div class="tw"><table><thead><tr><th>Date</th><th>Élève dans l\'Excel</th><th>Élève dans l\'app</th><th>Type</th><th>Cours ou motif</th><th>Accomp.</th><th>Statut</th></tr></thead><tbody>';
@@ -406,7 +428,7 @@ function valider(){
 }
 function enregistrer(){
  var f=S.form;
- var i={id:S.nextId++,date:f.date,type:f.type,cours:f.cours,coursAutre:f.coursAutre.trim(),motif:f.motif,prec:f.prec,eleves:f.eleves.slice(),pres:{},debut:f.debut,fin:f.fin,acc:f.acc.slice(),texte:f.texte.trim(),pistes:f.pistes.trim(),notes:{}};
+ var i={id:S.nextId++,date:f.date,type:f.type,cours:f.cours,coursAutre:f.coursAutre.trim(),motif:f.motif,prec:f.prec,eleves:f.eleves.slice(),pres:{},debut:f.debut,fin:f.fin,acc:f.acc.slice(),texte:f.texte.trim(),pistes:f.pistes.trim(),eti:f.eti.slice(),notes:{}};
  f.eleves.forEach(function(id){i.pres[id]=f.pres[id]||'oui';if(f.notes[id]&&f.notes[id].trim())i.notes[id]=f.notes[id].trim()});
  ELEVES.forEach(function(e){var v=f.pres[e.id];if(v&&v!=='oui')i.pres[e.id]=v});
  S.liste.push(i);S.form=newForm();S.avert=null;S.sel=null;S.tab='liste';
@@ -416,7 +438,8 @@ var tt;function toast(m){S.toast=m;clearTimeout(tt);tt=setTimeout(function(){S.t
 
 $app.addEventListener('input',function(ev){
  var t=ev.target;
- if(t.dataset.hf){S.hf[t.dataset.hf]=t.value;var hl=document.getElementById('hlist');if(hl)hl.innerHTML=histList();return}
+ if(t.dataset.hfeti){var ev=+t.dataset.hfeti,ex=S.hf.eti.indexOf(ev);if(t.checked&&ex<0)S.hf.eti.push(ev);if(!t.checked&&ex>=0)S.hf.eti.splice(ex,1);var hl2=document.getElementById('hlist');if(hl2)hl2.innerHTML=histList();return}
+ if(t.dataset.hf){S.hf[t.dataset.hf]=t.value;var hl=document.getElementById('hlist');if(hl)hl.innerHTML=histList();if(t.dataset.hf==='mode')render();return}
  if(t.dataset.in){S.form[t.dataset.in]=t.value}
  else if(t.dataset.note){S.form.notes[t.dataset.note]=t.value}
 });
@@ -426,6 +449,7 @@ $app.addEventListener('change',function(ev){
  if(!a)return;
  if(a==='role'){S.role=t.value;S.hist=false;S.denied=false;S.eleveId=null;S.modal=null;S.page=(t.value==='admin'?'suivi':'suivi');render();return}
  if(a==='ftype'){S.form.type=t.value;S.form.motif='';if(t.value==='avec')S.form.eleves=S.form.eleves.filter(function(id){return (S.form.pres[id]||'oui')==='oui'});render();return}
+ if(a==='eti'){var ei=+t.dataset.v,ek=S.form.eti.indexOf(ei);if(ek>=0)S.form.eti.splice(ek,1);else S.form.eti.push(ei);render();return}
  if(a==='fmotif'){S.form.motif=t.value;render();return}
  if(a==='toggle'){var id=+t.dataset.v,ix=S.form.eleves.indexOf(id);if(ix>=0)S.form.eleves.splice(ix,1);else S.form.eleves.push(id);S.avert=null;render();return}
  if(a==='acc'){var c=t.dataset.v,j=S.form.acc.indexOf(c);if(j>=0)S.form.acc.splice(j,1);else S.form.acc.push(c);render();return}
@@ -442,7 +466,7 @@ $app.addEventListener('change',function(ev){
 $app.addEventListener('click',function(ev){
  var b=ev.target.closest('button[data-act]');if(!b)return;
  var a=b.dataset.act,v=b.dataset.v;
- if(a==='hist'){S.hist=true;S.hf={eleve:'',type:'',agent:'',q:'',du:'',au:''};render();window.scrollTo(0,0);return}
+ if(a==='hist'){S.hist=true;S.hf={eleve:'',type:'',agent:'',q:'',du:'',au:'',eti:[],mode:'ou'};render();window.scrollTo(0,0);return}
  if(a==='hclose'){S.hist=false;render();return}
  if(a==='page'){S.page=v;S.hist=false;S.eleveId=null;S.modal=null;S.denied=false;render();return}
  if(a==='tab'){S.tab=v;S.modal=null;render();return}
