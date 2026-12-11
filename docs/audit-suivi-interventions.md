@@ -1,6 +1,6 @@
 # Audit du suivi des interventions — protocole et feuille de validation
 
-Statut : protocole **écrit, non exécuté**. Il porte sur des données d'élèves sensibles (difficultés, réunions, contacts CPMS et parents). **Aucune activation sur une école réelle sans cette feuille complétée et signée.**
+Statut : protocole **écrit, non exécuté** (complété le 2026-12-11 : étiquettes, aperçu et historique de classe). Il porte sur des données d'élèves sensibles (difficultés, réunions, contacts CPMS et parents). **Aucune activation sur une école réelle sans cette feuille complétée et signée.**
 
 Principes : un contrôle n'existe que s'il est exécuté contre la vraie base et la vraie API avec le jeton de chaque rôle ; un test sur l'écran ne prouve pas l'accès en base ; un test qui ne peut pas échouer ne compte pas (chaque test négatif est d'abord vu rouge sur une version volontairement cassée). Données de test : prénoms inventés uniquement, jamais de fichier réel dans le dépôt.
 
@@ -62,6 +62,14 @@ Pour **chaque** table `ar_suivi_*` et chaque rôle ci-dessus, vérifier `select`
 | 1.38 | Ajout de la notion de PO (`ar_pos`, `ar_ecoles.po_id`) | Aucune politique, fonction ni requête de suivi ne référence `po_id` (grep) ; aucun droit modifié ; suite de tests complète verte ; aucune école sans PO |
 | 1.39 | Les 3 comptes admin (dont la direction du Pôle) sont connus et nominatifs ; aucun compte partagé ; liste relue à chaque porte | Liste consignée dans la feuille de validation |
 | 1.32 | Performance de `ar_suivi_peut_lire_eleve` sur la chaîne (10 ans, 300 entrées) | Temps de lecture mesuré et acceptable ; chiffre consigné |
+| 1.45 | **Catalogue d'étiquettes** : écriture (insert, update, delete) par anon, direction, enseignant, agent, référent ; lecture par direction et par un compte sans accès au suivi | Écriture : refus pour tous sauf admin ; lecture : 0 ligne pour direction et sans accès |
+| 1.46 | Entrée avec étiquettes : code hors catalogue (0, 6, `null`), doublon (`{1,1}`), plus de 5 valeurs | Refus (déclencheur) |
+| 1.47 | Étiquette **archivée** : posée sur une nouvelle entrée ; déjà portée par une entrée existante | Refus à la saisie ; l'entrée existante la garde, reste lisible et affichée |
+| 1.48 | Supprimer une étiquette portée par une entrée ; modifier libellé, couleur ou sens par un non-admin ; modification par un admin | Suppression refusée (`RESTRICT`) ; non-admin refusé ; admin : une ligne de journal |
+| 1.49 | Poser ou modifier les étiquettes d'une entrée d'une classe non accessible ; saisie pour N élèves ; modification groupée | Refus (même règle que l'écriture) ; les mêmes étiquettes sur chacune des N entrées ; modification groupée cohérente |
+| 1.50 | Filtre par étiquettes sur fixtures (entrée sans étiquette, entrée avec étiquette archivée) : au moins une de, toutes, sans | Résultats exacts, écrits à l'avance ; temps mesuré avec l'index GIN, chiffre consigné |
+| 1.51 | Aucune fonction, vue ni statistique n'agrège ou ne déduit un indicateur par élève à partir des étiquettes ; les statistiques par PO ne les utilisent pas | Revue de code + `grep` sur les migrations : aucune occurrence |
+| 1.52 | **Historique de classe** : classe C1 avec l'élève E (actuellement en C1, entrées saisies en C0) et l'élève F parti en C2 (entrées saisies en C1) ; agent coché sur C1 lit l'aperçu et la page complète | E : visible, y compris saisi en C0 ; F : invisible, même saisi en C1 ; aucune entrée d'une classe non cochée |
 
 ## 2. API et chemins service role
 
@@ -91,6 +99,11 @@ Le service role contourne la RLS : chaque chemin qui l'emploie est une porte dé
 | 3.6 | Les données de suivi ne sont jamais placées dans l'adresse, `localStorage`, `sessionStorage`, ni dans un titre d'onglet | Revue de code + inspection du stockage |
 | 3.7 | Champs : label, placeholder concret, aide sous le champ (règle PLAI) ; 16 px minimum ; contraste ; navigation clavier ; lecteur d'écran sur les compteurs et avertissements | Liste de contrôle d'accessibilité complétée |
 | 3.8 | Rappels affichés : « Confidentiel », « Pseudonymisé, pas anonyme », presse-papiers et PDF téléchargé à supprimer | Présents |
+| 3.9 | Historique en nouvel onglet : lien `target="_blank"` avec `rel="noopener noreferrer"` ; adresse `/suivi/classe/:classeId` | L'adresse ne contient que l'identifiant de la classe ; le premier onglet garde le formulaire intact ; direction et agent non coché : refus, 0 ligne reçue |
+| 3.10 | **Deux onglets** : déconnexion dans l'un ; connexion d'un autre compte dans l'un | L'autre onglet vide le cache et se verrouille ; le signal inter-onglets ne transporte aucune donnée de suivi ; aucune donnée du compte précédent |
+| 3.11 | Aperçu des 5 dernières : volume chargé (onglet réseau) | 5 entrées au plus ; jamais tout l'historique pour n'en afficher que 5 |
+| 3.12 | Historique : pagination, filtres et recherche dans les textes | La recherche et les filtres ne contournent ni la RLS ni la pagination ; taille de requête limitée ; texte de recherche absent de l'adresse |
+| 3.13 | Étiquettes : lisibles sans la couleur (niveaux de gris, simulation de daltonisme, impression noir et blanc) ; contraste suffisant en mode clair et sombre ; clavier ; lecteur d'écran lit le nom | Forme + nom toujours présents ; liste de contrôle d'accessibilité complétée |
 
 ## 4. Sorties : document de réunion, export pseudonymisé, statistiques par PO
 
@@ -115,6 +128,7 @@ Le service role contourne la RLS : chaque chemin qui l'emploie est une porte dé
 | 4.16 | Statistiques ventilées IPT / PAR ; effectifs PAR faibles | Masquage des petits effectifs appliqué aussi par statut |
 | 4.17 | Génération en cumul depuis le 1er septembre à la date choisie ; deux générations à des dates différentes | Chaque génération enregistrée avec sa date ; les chiffres d'une génération passée ne changent plus |
 | 4.18 | Aucune ventilation autre que par statut dans le livrable (ni mois, type, motif, classe, implantation) | Vérifié sur le fichier produit |
+| 4.20 | Étiquettes dans le document de réunion et l'export (selon la décision à prendre) | Conservées par leur **nom**, jamais en couleur seule, ou retirées ; le catalogue ne contient aucun texte sur un élève ; test de l'export pseudonymisé avec étiquettes |
 
 ## 5. Import Excel (admin seul)
 
@@ -136,6 +150,7 @@ Le service role contourne la RLS : chaque chemin qui l'emploie est une porte dé
 | 5.16 | Deux lignes même date et même élève, cours différents | Deux entrées conservées (pas de dédoublonnage abusif) |
 | 5.9 | Le fichier brut n'est stocké nulle part (ni base, ni journal, ni stockage de fichiers) | Vérifié |
 | 5.10 | Import limité à l'école test pendant la démonstration | Refus pour toute autre école tant que le drapeau n'est pas levé |
+| 5.17 | Fichier avec cellules colorées ou texte mis en forme | Couleurs ignorées ; entrées importées sans étiquette |
 
 ## 6. Conservation et purge (D1 révisée : par élève actif)
 

@@ -1,6 +1,6 @@
 # AménagActif — Suivi des interventions : spec de conception
 
-Date : 2026-12-09. Statut : **brouillon à valider**. Rien n'est construit, aucune migration appliquée.
+Date : 2026-12-09, mis à jour le 2026-12-11 (aperçu des 5 dernières, historique de classe, étiquettes : D21 à D23, sections 7.3 et 7.4). Statut : **brouillon à valider**. Rien n'est construit, aucune migration appliquée.
 Sources : `src/idees/suivi-interventions/proposition.html` (1er décembre 2026), `maquette.html`, fiche Excel réelle de l'école test (lue le 2026-12-09), code existant (RLS, API, droits).
 
 ## 1. Objet
@@ -73,8 +73,9 @@ Préfixe `ar_suivi_` (aucun conflit trouvé dans le workspace). Chaque migration
 | `ar_suivi_listes` | Cours et motifs d'une école (`genre`, `libelle`, `ordre`, `actif`), modifiables par l'admin seul |
 | `ar_suivi_cours_classe` | Liste de cours propre à la classe, copiée de l'école à la création |
 | `ar_suivi_accompagnants` | Cases « accompagnants de la classe » : (`classe_id`, `user_id`), posées par admin et référent |
-| `ar_suivi_entrees` | Une entrée = un élève × une intervention : `groupe_id`, `ecole_id` de saisie (FK `RESTRICT`, rempli par déclencheur depuis la classe), `statut_eleve` (IPT ou PAR, **copié de la fiche à la saisie** : un changement de statut ultérieur ne réécrit pas l'historique), `eleve_id` (FK **RESTRICT**), `classe_id` de saisie (contexte, FK `on delete set null`), date, type (`avec_eleve` / `pour_eleve`), cours, motif, début, fin, `presence`, `concerne`, `texte` (commun, copié), `pistes`, `note` (individuelle), `lot_import_id`, créateur, dernier modificateur |
+| `ar_suivi_entrees` | Une entrée = un élève × une intervention : `groupe_id`, `ecole_id` de saisie (FK `RESTRICT`, rempli par déclencheur depuis la classe), `statut_eleve` (IPT ou PAR, **copié de la fiche à la saisie** : un changement de statut ultérieur ne réécrit pas l'historique), `eleve_id` (FK **RESTRICT**), `classe_id` de saisie (contexte, FK `on delete set null`), date, type (`avec_eleve` / `pour_eleve`), cours, motif, début, fin, `presence`, `concerne`, `texte` (commun, copié), `pistes`, `note` (individuelle), `etiquettes` (`smallint[]`, facultatif, copiées comme le texte commun : D21), `lot_import_id`, créateur, dernier modificateur |
 | `ar_suivi_entree_accomp` | Accompagnants d'une entrée : `user_id` nullable, `initiales` |
+| `ar_suivi_etiquettes` | Catalogue **unique** des étiquettes (D21) : code 1 à 5, libellé, couleur, forme, description, `archivee`. Lecture : comptes ayant accès au suivi ; écriture : admins du Pôle seuls ; jamais supprimée si une entrée la porte (`RESTRICT`), archivée ; modifications au journal |
 | `ar_suivi_lots_import` | Lot : école, classe, année, empreinte du fichier, compteurs, `annule_le` |
 | `ar_suivi_journal` | Écritures : qui, quand, action, élève. Jamais le contenu. Ajout seul |
 | `ar_suivi_journal_sorties` | Documents et exports : qui, quand, périmètre. Jamais le contenu |
@@ -82,7 +83,7 @@ Préfixe `ar_suivi_` (aucun conflit trouvé dans le workspace). Chaque migration
 
 Une absence d'un élève non concerné est une entrée sans texte (`concerne = false`, `presence` ≠ `oui`). Un élève présent et non concerné n'a pas d'entrée.
 
-Contraintes en base : longueurs de textes, cours obligatoire pour « avec l'élève », absent ou en activité extérieure non concerné pour « avec l'élève » (déclencheur), `classe_id` = classe de la fiche `eleve_id` au moment de la saisie (déclencheur), `eleve_id` et `classe_id` immuables après création, date future refusée sauf réunion planifiée.
+Contraintes en base : longueurs de textes, cours obligatoire pour « avec l'élève », absent ou en activité extérieure non concerné pour « avec l'élève » (déclencheur), `classe_id` = classe de la fiche `eleve_id` au moment de la saisie (déclencheur), `eleve_id` et `classe_id` immuables après création, date future refusée sauf réunion planifiée, `etiquettes` : codes présents au catalogue et non archivés à l'écriture, sans doublon, 5 au plus (déclencheur).
 
 ### Fonctions d'accès (nouvelles, distinctes des existantes)
 
@@ -106,6 +107,9 @@ Alternative écartée : colonne ou table « dossier » stable copiée à la repr
 | Saisir, modifier, supprimer une entrée | toutes écoles | classes de ses écoles | classes cochées | non | non |
 | Cocher les accompagnants | oui | oui | non | non | non |
 | Document de réunion, export pseudonymisé | oui | oui | élèves de ses classes cochées | non | non |
+| Poser ou modifier les étiquettes d'une entrée | toutes écoles | classes de ses écoles | classes cochées | non | non |
+| Lire l'aperçu des 5 dernières et l'historique de classe | oui | classes de ses écoles | classes cochées | non | non |
+| Gérer le catalogue d'étiquettes | oui | non | non | non | non |
 | Importer l'Excel, activer l'école, listes cours/motifs, annuler un lot, liste de revue des transferts | oui | non | non | non | non |
 
 Un compte révoqué (`ar_profils_acces` supprimé) perd l'accès immédiatement : les fonctions relisent `ar_profils_acces` à chaque appel, jamais le jeton. Portée de l'historique inter-écoles : D14.
@@ -156,7 +160,31 @@ Règles de conception :
 
 ### 7.2 Conséquences des réunions avec les familles
 
-Les suivis nourrissent les réunions avec parents, tuteurs et élèves majeurs : les textes saisis peuvent être lus par la famille. À prévoir à l'écran de saisie : rappel « ce texte peut être lu par la famille » sous chaque champ de texte ; le document de réunion d'un élève (jamais d'autre élève nommé) est le support naturel. Une demande d'accès d'une famille à tout ce qui concerne son enfant se traite avec ce même document sur tout l'historique ; la procédure relève du Pôle.
+Les suivis nourrissent les réunions avec parents, tuteurs et élèves majeurs : les textes saisis peuvent être lus par la famille. À prévoir à l'écran de saisie : rappel « ce texte peut être lu par la famille » sous chaque champ de texte (inchangé ; **non répété** dans la page d'historique, décision JF 2026-12-11 : un texte n'est jamais communiqué à une famille sans l'aval du référent, risque jugé quasi nul ; règle de procédure, sans contrôle technique) ; le document de réunion d'un élève (jamais d'autre élève nommé) est le support naturel. Une demande d'accès d'une famille à tout ce qui concerne son enfant se traite avec ce même document sur tout l'historique ; la procédure relève du Pôle.
+
+### 7.3 Aperçu des dernières interventions et historique de classe (D22)
+
+**Besoin.** Dans l'Excel, l'agent voit d'un coup d'œil les derniers commentaires avant d'écrire les siens. Reproduire cet atout sans exposer plus que le droit de lecture.
+
+- **Aperçu** : les **5 dernières interventions de la classe**, tous accompagnants confondus, à côté du formulaire de l'onglet Saisir (au-dessus sur écran étroit). Par ligne : date, type, cours ou motif, accompagnants, élèves, étiquettes, extrait de 2 lignes ; un clic déplie le texte, les pistes et les élèves. Pas de sélecteur d'élève ; **pas de bouton « reprendre ce texte »** (principe 80/20 : l'agent écrit avec ses mots).
+- **Historique complet** : bouton « Voir tout l'historique de la classe », lien normal `target="_blank"` (avec `rel="noopener noreferrer"`) vers `/suivi/classe/:classeId` : le formulaire reste intact dans le premier onglet. Filtres : élève, type, accompagnant, période, étiquettes (au moins une de / toutes / sans), recherche dans les textes ; pagination.
+- **Droits** : mêmes fonctions de lecture `ar_suivi_*` que le reste ; aucun droit nouveau. L'aperçu charge **5 entrées au plus** (pas tout l'historique pour n'en afficher que 5).
+- **Portée de « la classe » (à confirmer par JF).** Le droit suit l'élève (D1, D14) : l'aperçu et l'historique de classe affichent les entrées des **élèves actuellement dans la classe**, y compris saisies ailleurs ; jamais celles d'un élève parti, même saisies dans cette classe, ni d'une classe non cochée. Avec une saisie sur plusieurs classes (D20), chaque classe a son historique.
+- **Deux onglets** : la déconnexion ou le changement de compte dans un onglet vide le cache et verrouille l'autre. Le signal inter-onglets ne transporte aucune donnée de suivi (audit 3.6). L'adresse ne contient que l'identifiant de la classe.
+
+### 7.4 Étiquettes (D21)
+
+**Besoin.** Une demande d'agent : colorer certains mots des commentaires et trier par couleur. **Retenu en v1 : étiquettes** posées sur l'intervention entière, comme les catégories de l'agenda auxquelles les agents sont habitués. **Mots colorés : différés** (hors v1).
+
+- **Catalogue unique**, identique pour tous les agents et toutes les écoles, **sens fixé par le Pôle** : 5 étiquettes (libellé, couleur, forme, description). Modifiable par les admins du Pôle seuls ; archivage, jamais de suppression si utilisée ; modifications journalisées. **Palette et sens à définir** (la maquette en montre cinq fictives).
+- **Facultatives** : `type` et `cours/motif` classent déjà chaque entrée ; une étiquette obligatoire ferait doublon.
+- **Plusieurs par intervention**, copiées sur chaque entrée d'une saisie pour N élèves (D15), comme le texte commun.
+- **Affichage** : forme + nom + couleur, **jamais la couleur seule** (daltonisme, impression noir et blanc, dyslexie) ; légende visible sous le champ.
+- **Tri et filtre** : au moins une de (OU), toutes (ET), sans étiquette ; tri possible. Colonne `etiquettes` avec index GIN.
+- **Aucun indicateur sur un élève** n'est déduit des étiquettes ; elles n'entrent pas dans les statistiques par PO (D18 : ventilation par statut seulement).
+- **Sorties** (document de réunion, export pseudonymisé) : étiquettes conservées (par leur nom, pas en couleur seule) ou retirées : **à décider** (JF). Le catalogue ne contient aucun texte libre sur un élève.
+- **Import Excel** : aucune étiquette importée ; couleurs de cellules ignorées.
+- **Mots colorés, si repris plus tard** : exigences de sécurité à reprendre telles quelles : texte brut ; plages `{début, fin, couleur}` validées en base (couleur parmi 5 codes, bornes, sans chevauchement, plafond) ; colonne de tri calculée par déclencheur, jamais fournie par le client ; positions en points de code Unicode (NFC) côté client et base ; rendu par nœuds React ; aucun HTML stocké ; aucun éditeur riche ; recalcul à l'export pseudonymisé. Même palette et même sens que les étiquettes.
 
 ## 8. Décisions et propositions
 
@@ -182,10 +210,13 @@ Les suivis nourrissent les réunions avec parents, tuteurs et élèves majeurs :
 | D18 | Statistiques par PO | **Décidée** (Pôle, 2026-12-09) : 1. indicateurs proposés retenus ; 2. période = **cumul depuis le 1er septembre jusqu'à la date de génération** (YTD, en général fin juin) ; 3. ventilation **par statut (IPT / PAR) uniquement** ; 4. **seuil de masquage : à fixer à l'intégration des écoles fondamentales** (impact sur les PO) ; 5. livrable = **représentation graphique**, dans l'esprit du tableau de bord PLAI |
 | D19 | **Interventions pour les élèves en PAR** : suivi demandé probablement dès la rentrée prochaine (2027-2028) | **Décidée : prévu** (« prévoir, c'est gouverner », JF). Entrées pour IPT et PAR dès la v1 ; statut figé dans chaque entrée ; statistiques ventilées par statut ; volumes PAR à tester. Plus de confirmation FWB requise pour concevoir |
 | D20 | **Classes groupées** : un fichier ou une saisie peut couvrir plusieurs classes (ex. `P6V - P6EL`) | **Décidée** (JF, 2026-12-09). L'import et la saisie acceptent plusieurs classes de la même école et de la même année ; une **fiche groupée** (`ar_fiches_groupees`) sert de raccourci de sélection. **Elle n'est jamais une unité de droits** : l'accès reste par classe (agent coché sur chaque classe), car une fiche groupée est lisible par toute personne qui lit l'école, direction comprise. Cocher une fiche groupée coche chacune de ses classes. « Tous les élèves » = élèves IPT de l'ensemble des classes choisies (**confirmé** par JF, 2026-12-09) |
+| D21 | **Étiquettes** (demande d'agent : mots colorés et tri par couleur) | **Décidée** (JF, 2026-12-11) : étiquettes en v1, catalogue unique de 5, sens fixé par le Pôle, facultatives, jamais la couleur seule ; mots colorés **différés**. **Reste à définir** : les 5 couleurs et leur sens ; étiquettes conservées ou retirées dans les sorties |
+| D22 | Aperçu des dernières interventions et historique de classe | **Décidée** (JF, 2026-12-11) : aperçu des 5 dernières de la **classe**, tous accompagnants confondus, pas de sélecteur d'élève ; historique complet en nouvel onglet. **À confirmer** : « classe » = élèves actuels de la classe (section 7.3) |
+| D23 | Rappel « lu par la famille » dans l'historique | **Décidée** (JF, 2026-12-11) : non répété ; la communication à une famille exige l'aval du référent (procédure) |
 
 ## 9. Hors périmètre de cette étape
 
-Aucune IA appelée par l'application. Pas d'export annuel nominatif (sans objet depuis D1 révisée). Pas d'export Excel (sinon : neutraliser `=`, `+`, `-`, `@` en début de cellule). Pas de stockage de fichiers. Pas d'accès direction, enseignant ni élève. Aucune modification de la fiche élève, de la fiche classe, des liens enseignants ni du profil transmis.
+Aucune IA appelée par l'application. Pas d'export annuel nominatif (sans objet depuis D1 révisée). Pas de mots colorés dans les textes en v1 (section 7.4). Pas d'export Excel (sinon : neutraliser `=`, `+`, `-`, `@` en début de cellule). Pas de stockage de fichiers. Pas d'accès direction, enseignant ni élève. Aucune modification de la fiche élève, de la fiche classe, des liens enseignants ni du profil transmis.
 
 ## 10. Limites à dire à l'utilisateur
 
